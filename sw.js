@@ -1,11 +1,16 @@
-const CACHE_NAME = 'ismail-bd-shop-v23';
+const CACHE_NAME = 'ismail-bd-shop-v36';
 
 const APP_SHELL_URLS = [
   './',
   './index.html',
   './manifest.json',
   './pwa-192x192.png',
-  './icon.svg',
+  './pwa-512x512.png',
+  './pwa-maskable-512x512.png',
+  './apple-touch-icon.png',
+  './favicon-32x32.png',
+  './favicon-64x64.png',
+  './favicon.ico',
 ];
 
 // Automatically populated with built ./assets/* chunks during Vite/Netlify build
