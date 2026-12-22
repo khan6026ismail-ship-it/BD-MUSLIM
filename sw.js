@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ismail-bd-shop-v42';
+const CACHE_NAME = 'ismail-bd-shop-v44';
 
 const APP_SHELL_URLS = [
   './',
