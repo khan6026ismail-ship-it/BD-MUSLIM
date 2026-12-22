@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "ইসমাইল বিডি সপ | Ismail BD Shop",
-  "short_name": "ইসমাইল বিডি",
+  "name": "ISMAIL BD SHOP | ইসমাইল বিডি সপ",
+  "short_name": "Ismail Shop",
   "description": "বাংলাদেশের নামাজ ও রমজান সময়সূচি, কুরআন, তাসবিহ, হাদিস, জব ও কুইজ এবং হালাল ই-কমার্স অ্যাপ।",
   "start_url": "./",
   "scope": "./",
@@ -24,6 +24,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
