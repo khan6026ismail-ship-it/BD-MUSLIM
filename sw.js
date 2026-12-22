@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ismail-bd-shop-v44';
+const CACHE_NAME = 'ismail-bd-shop-v45';
 
 const APP_SHELL_URLS = [
   './',
@@ -178,8 +178,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Immutable hashed production assets (/assets/*) and allowed external CDNs: Cache-first + background refresh
-  const isHashedAsset = isSameOrigin && url.pathname.includes('/assets/');
+  // Immutable hashed production assets (/assets/*), bundled Lipi child-voice MP3s (/audio/*), and allowed external CDNs: Cache-first + background refresh
+  const isHashedAsset = isSameOrigin && (url.pathname.includes('/assets/') || url.pathname.includes('/audio/'));
   if (isHashedAsset || isAllowedExternal) {
     event.respondWith(
       caches.match(request).then((cachedResponse) => {
