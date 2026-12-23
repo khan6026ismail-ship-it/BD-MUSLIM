@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ismail-bd-shop-v45';
+const CACHE_NAME = 'ismail-bd-shop-v51';
 
 const APP_SHELL_URLS = [
   './',
@@ -149,24 +149,32 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation requests: Network-first, fallback to cached index.html only when offline
+  // Navigation requests: Fast 2s network race with instant cached index.html fallback when slow/offline
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const copy = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy)).catch(() => {});
-          }
-          return networkResponse;
-        })
-        .catch(async () => {
-          const cachedIndex = await caches.match('./index.html');
-          if (cachedIndex) return cachedIndex;
-          const cachedRoot = await caches.match('./');
-          if (cachedRoot) return cachedRoot;
-          return Response.error();
-        })
+      (async () => {
+        const cachedIndex = (await caches.match('./index.html')) || (await caches.match('./'));
+        const networkPromise = fetch(request)
+          .then((networkResponse) => {
+            if (networkResponse && networkResponse.status === 200) {
+              const copy = networkResponse.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy)).catch(() => {});
+            }
+            return networkResponse;
+          })
+          .catch(() => null);
+
+        if (!cachedIndex) {
+          const fresh = await networkPromise;
+          return fresh || Response.error();
+        }
+
+        const timeoutFallback = new Promise((resolve) => setTimeout(() => resolve(null), 2000));
+        const winner = await Promise.race([networkPromise, timeoutFallback]);
+        if (winner) return winner;
+        event.waitUntil(networkPromise);
+        return cachedIndex;
+      })()
     );
     return;
   }
@@ -178,8 +186,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Immutable hashed production assets (/assets/*), bundled Lipi child-voice MP3s (/audio/*), and allowed external CDNs: Cache-first + background refresh
-  const isHashedAsset = isSameOrigin && (url.pathname.includes('/assets/') || url.pathname.includes('/audio/'));
+  // Immutable hashed production assets (/assets/*) and allowed external CDNs: Cache-first + background refresh
+  const isHashedAsset = isSameOrigin && url.pathname.includes('/assets/');
   if (isHashedAsset || isAllowedExternal) {
     event.respondWith(
       caches.match(request).then((cachedResponse) => {
