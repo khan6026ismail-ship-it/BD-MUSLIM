@@ -1,9 +1,10 @@
-const CACHE_NAME = 'ismail-bd-shop-v51';
+const CACHE_NAME = 'ekhanei-sob-v56';
 
 const APP_SHELL_URLS = [
   './',
   './index.html',
   './manifest.json',
+  './logo-dome.png',
   './pwa-192x192.png',
   './pwa-512x512.png',
   './pwa-maskable-512x512.png',
