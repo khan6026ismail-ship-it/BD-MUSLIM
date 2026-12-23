@@ -1,16 +1,16 @@
 {
   "id": "./",
-  "name": "ISMAIL BD SHOP | ইসমাইল বিডি সপ",
-  "short_name": "ISMAIL BD",
-  "description": "বাংলাদেশের নামাজ ও রমজান সময়সূচি, কুরআন, তাসবিহ, হাদিস, আযকার, শিশুর নাম ও কুইজ এবং হালাল ই-কমার্স অ্যাপ।",
+  "name": "এখানেই সব | এখানেই সব ডট কম",
+  "short_name": "এখানেই সব",
+  "description": "বাংলাদেশের ৬৪ জেলায় নিরাপদ কেনাবেচা মার্কেটপ্লেস, ওয়ার্কার চাকরি ও সিভি, নামাজ ও রমজান সময়সূচি, কুরআন, হাদিস ও হিসাব খাতা।",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "lang": "bn",
   "dir": "ltr",
-  "theme_color": "#047857",
-  "background_color": "#090F0E",
+  "theme_color": "#071a14",
+  "background_color": "#071a14",
   "categories": ["shopping", "lifestyle", "education"],
   "icons": [
     {
