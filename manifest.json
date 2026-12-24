@@ -1,17 +1,18 @@
 {
   "id": "./",
-  "name": "এখানেই সব | এখানেই সব ডট কম",
+  "name": "এখানেই সব — দৈনন্দিন লাইফ সুপার-অ্যাপ",
   "short_name": "এখানেই সব",
-  "description": "বাংলাদেশের ৬৪ জেলায় নিরাপদ কেনাবেচা মার্কেটপ্লেস, ওয়ার্কার চাকরি ও সিভি, নামাজ ও রমজান সময়সূচি, কুরআন, হাদিস ও হিসাব খাতা।",
+  "description": "দৈনন্দিন প্ল্যানার, বাজার লিস্ট, টালি খাতা, নোট ও ভোটার লিস্ট, নামাজ ও রমজান সময়সূচি, কুরআন, ১০০ লেভেল কুইজ এবং বাচ্চাদের পাঠশালা।",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "prefer_related_applications": false,
   "orientation": "portrait-primary",
   "lang": "bn",
   "dir": "ltr",
-  "theme_color": "#071a14",
+  "theme_color": "#059669",
   "background_color": "#071a14",
-  "categories": ["shopping", "lifestyle", "education"],
+  "categories": ["productivity", "lifestyle", "utilities", "education"],
   "icons": [
     {
       "src": "./pwa-192x192.png",

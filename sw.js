@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ekhanei-sob-v56';
+const CACHE_NAME = 'ekhanei-sob-v65';
 
 const APP_SHELL_URLS = [
   './',
@@ -96,6 +96,23 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
+    return;
+  }
+  if (event.data && event.data.type === 'SHOW_OS_NOTIFICATION') {
+    const payload = event.data.payload || {};
+    const iconUrl = new URL('./pwa-192x192.png', self.registration.scope).href;
+    event.waitUntil(
+      self.registration.showNotification(payload.title || 'এখানেই সব', {
+        body: payload.body || '',
+        icon: iconUrl,
+        badge: iconUrl,
+        tag: payload.tag || `ekhanei-${Date.now()}`,
+        renotify: true,
+        silent: false,
+        vibrate: [280, 100, 280, 100, 280],
+        data: { url: self.registration.scope },
+      }).catch(() => {})
+    );
     return;
   }
   if (event.data && event.data.type === 'WARMUP_OFFLINE' && Array.isArray(event.data.urls)) {
