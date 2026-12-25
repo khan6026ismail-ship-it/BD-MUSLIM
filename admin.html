@@ -1,0 +1,12 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:sans-serif;max-width:560px;margin:auto;padding:16px;line-height:1.6}input,textarea,button{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #bbc}button{background:#0b5d2a;color:#fff}</style>
+<title>ঘোষণা নিয়ন্ত্রণ</title></head><body><a href="./tools.html">← দরকারি সেবা</a><h2>অ্যাডমিন: ঘোষণা ও নম্বর</h2><button id="g">অ্যাডমিন লগইন</button><p id="s"></p>
+<form id="f"><input id="t" required maxlength="100" placeholder="শিরোনাম"><textarea id="b" maxlength="600" placeholder="বিস্তারিত"></textarea><input id="n" maxlength="20" placeholder="ফোন নম্বর (ঐচ্ছিক)"><button>প্রকাশ করুন</button></form><div id="list"></div>
+<script type="module">
+const $=i=>document.getElementById(i),say=t=>$('s').textContent=t;
+try{const {auth,db,A,F}=await import('./fb.js'),col=F.collection(db,'toolNotices');
+const load=async()=>{const r=await F.getDocs(col);$('list').textContent='';r.forEach(d=>{const b=document.createElement('button');b.textContent='✖ মুছুন: '+d.data().title;b.onclick=()=>confirm('মুছবেন?')&&F.deleteDoc(d.ref).then(load).catch(e=>say(e.code));$('list').append(b)})};
+$('g').onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(e=>say(e.code));
+A.onAuthStateChanged(auth,u=>{say(u?u.email:'লগইন করুন');load().catch(e=>say(e.code))});
+$('f').onsubmit=e=>{e.preventDefault();F.addDoc(col,{title:$('t').value,body:$('b').value,phone:$('n').value,createdAt:F.serverTimestamp()}).then(()=>{e.target.reset();say('প্রকাশ হয়েছে');load()}).catch(x=>say('হয়নি: '+x.code))};
+}catch(e){say('ইন্টারনেট সংযোগ পাওয়া যায়নি।')}
+</script></body></html>
