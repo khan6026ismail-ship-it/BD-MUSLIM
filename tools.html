@@ -8,6 +8,13 @@ button,.b{background:#0b5d2a;color:#fff;border:0;display:block;text-align:center
 <select id="type"><option value="monthly">বিল / ভাড়া (প্রতি মাসে)</option><option value="daily">ওষুধ (প্রতিদিন)</option><option value="once">রিচার্জ / ডেটা প্যাক / কাগজের মেয়াদ</option></select>
 <input id="name" required maxlength="80" placeholder="নাম (যেমন: বিদ্যুৎ বিল)"><input id="date" type="date" required><input id="time" type="time" value="09:00" required><button>যোগ করুন</button></form><div id="list"></div></section>
 <section><h2>সরকারি সেবা</h2><a class="b" href="https://bdris.gov.bd" rel="noopener">জন্ম নিবন্ধন</a><a class="b" href="https://services.nidw.gov.bd" rel="noopener">জাতীয় পরিচয়পত্র</a><a class="b" href="https://www.epassport.gov.bd" rel="noopener">ই-পাসপোর্ট</a><a class="b" href="https://land.gov.bd" rel="noopener">ভূমি সেবা</a></section>
+<section><h2>ওমান</h2><a class="b" href="tel:9999">৯৯৯৯ — ওমান জরুরি সেবা</a><p><b>বাংলাদেশ দূতাবাস, মাস্কাট</b><br>Building 3126-B, Way 3040, Shatti Al Qurum</p><a class="b" href="tel:+96824698336">+968 2469 8336</a><a class="b" href="tel:+96824698098">+968 2469 8098</a><a class="b" href="https://muscat.mofa.gov.bd" rel="noopener">দূতাবাসের ওয়েবসাইট</a></section>
+<section><h2>রিয়াল → টাকা</h2><input id="omr" type="number" step="any" placeholder="কত রিয়াল"><input id="rate" type="number" step="any" placeholder="আজকের রেট (১ রিয়াল = কত টাকা)"><p id="tk"></p></section>
+<section><h2>আবহাওয়া</h2><a class="b" href="https://met.gov.om" rel="noopener">ওমানের আবহাওয়া</a><a class="b" href="https://live.bmd.gov.bd" rel="noopener">বাংলাদেশের আবহাওয়া</a></section>
+<section><h2>বয়স ক্যালকুলেটর</h2><input id="dob" type="date"><p id="age"></p></section>
+<section><h2>রুম/মেস খরচ ভাগ</h2><input id="total" type="number" placeholder="মোট খরচ"><input id="people" type="number" placeholder="কয়জন"><p id="share"></p></section>
+<section><h2>রক্তদাতা</h2><p>দাতার অনুমতি নিয়ে রাখুন। তালিকাটি শুধু আপনার ফোনে থাকবে।</p><form id="bf"><input id="bn" required placeholder="নাম"><select id="bg"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select><input id="bp" type="tel" required placeholder="ফোন নম্বর"><button>যোগ করুন</button></form><div id="blist"></div></section>
+<section><h2>SOS</h2><input id="sosn" type="tel" placeholder="বিপদে যাকে জানাবেন (দেশের কোডসহ)"><button id="sos">🆘 SOS মেসেজ তৈরি করুন</button><p>WhatsApp খুলবে। পাঠাতে Send চাপতে হবে।</p></section>
 <section><h2>গোপনীয়তা</h2><p>এই পেজের রিমাইন্ডার শুধু আপনার ফোনের ব্রাউজারে জমা থাকে। ব্রাউজারের ডেটা মুছলে এগুলোও মুছে যাবে।</p><a href="./privacy.html">পুরো প্রাইভেসি পলিসি</a></section></main>
 <script>
 const K='ekh_tools_v1',$=s=>document.querySelector(s);let a=[];try{a=JSON.parse(localStorage[K]||'[]')}catch(e){}
@@ -24,4 +31,17 @@ function ring(t){try{const c=new AudioContext(),o=c.createOscillator();o.connect
  navigator.serviceWorker?.controller?.postMessage({type:'SHOW_OS_NOTIFICATION',payload:{title:'রিমাইন্ডার',body:t}});setTimeout(()=>alert('⏰ '+t),100)}
 setInterval(()=>{const d=new Date(),now=pad(d.getHours())+':'+pad(d.getMinutes());for(const r of a)if(isToday(r)&&r.time<=now&&r.fired!==today()&&r.done!==period(r)){r.fired=today();save();ring(r.name)}},5000);
 draw();
-</script></body></html>
+</script><script>
+(()=>{const q=s=>document.querySelector(s),n=x=>x.toLocaleString('bn-BD',{maximumFractionDigits:2});
+const get=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch(e){return d}},set=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){alert('সেভ হয়নি')}};
+const money=()=>q('#tk').textContent=q('#omr').value&&q('#rate').value?n(q('#omr').value*q('#rate').value)+' টাকা':'';q('#omr').oninput=q('#rate').oninput=money;
+q('#dob').oninput=()=>{const b=new Date(q('#dob').value+'T00:00'),t=new Date();if(!(b<=t)){q('#age').textContent='';return}let y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),d=t.getDate()-b.getDate();if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate();if(d<0)d=0}if(m<0){y--;m+=12}q('#age').textContent=`${n(y)} বছর ${n(m)} মাস ${n(d)} দিন`};
+q('#total').oninput=q('#people').oninput=()=>{const t=+q('#total').value,p=+q('#people').value;q('#share').textContent=t>0&&p>=1?'জনপ্রতি '+n(t/p)+' (ওমানি রিয়াল বা টাকা, যে হিসাবে লিখেছেন)':''};
+let l=get('ekh_blood_v1',[]);const draw=()=>{const L=q('#blist');L.textContent='';l.forEach((r,i)=>{const row=document.createElement('div');row.className='row';const s=document.createElement('span');s.textContent=r.g+' · '+r.n;const c=document.createElement('a');c.href='tel:'+r.p.replace(/[^\d+]/g,'');c.textContent='কল';const x=document.createElement('button');x.textContent='✖';x.onclick=()=>{if(confirm('মুছবেন?')){l.splice(i,1);set('ekh_blood_v1',l);draw()}};row.append(s,c,x);L.append(row)})};draw();
+q('#bf').onsubmit=e=>{e.preventDefault();l.push({n:q('#bn').value,g:q('#bg').value,p:q('#bp').value});set('ekh_blood_v1',l);e.target.reset();draw()};
+q('#sosn').value=get('ekh_sos_v1','');q('#sosn').oninput=()=>set('ekh_sos_v1',q('#sosn').value);
+q('#sos').onclick=()=>{const num=q('#sosn').value.replace(/\D/g,'');if(!num)return alert('আগে নম্বর দিন');const go=loc=>location.href='https://wa.me/'+num+'?text='+encodeURIComponent('আমি বিপদে আছি, সাহায্য দরকার। '+loc);
+navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>go('আমার অবস্থান: https://maps.google.com/?q='+p.coords.latitude+','+p.coords.longitude),()=>go(''),{timeout:8000}):go('')};
+})();
+</script>
+</body></html>
