@@ -1,0 +1,21 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:sans-serif;max-width:560px;margin:auto;padding:12px;line-height:1.6;background:#f2f7f3}section,details{background:#fff;border-radius:12px;padding:12px;margin:10px 0}summary,h3{font-weight:700;margin:0}input,button,select,a.b{font:inherit;box-sizing:border-box;width:100%;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #bbc}button,a.b{background:#0b5d2a;color:#fff;display:block;text-align:center;text-decoration:none}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}canvas{width:100%;border:2px dashed #0b5d2a;touch-action:none;background:#fff}</style>
+<title>নতুন পাঠশালা</title></head><body><a href="./tools.html">← ফিরে যান</a><h2>🎒 নতুন পাঠশালা</h2>
+<details open><summary>🔤 বর্ণ ও ABC</summary><p id="big" style="font-size:40px;text-align:center">ছুঁয়ে দেখো</p><div class="g" id="abc"></div></details>
+<details><summary>✖️ নামতা</summary><select id="tn"></select><p id="tt"></p></details>
+<details><summary>➕ অঙ্কের খেলা</summary><h3 id="q"></h3><input id="ans" type="number"><button id="chk">উত্তর দাও</button><p id="sc"></p></details>
+<details><summary>🌍 সাধারণ জ্ঞান</summary><div id="gk"></div></details>
+<details><summary>🧠 ছবি মেলাও</summary><div class="g" id="mem"></div><button id="re">নতুন খেলা</button></details>
+<details><summary>🎨 আঁকার খাতা</summary><input id="col" type="color" value="#d32f2f"><canvas id="cv" width="500" height="500"></canvas><button id="clr">মুছে ফেলো</button></details>
+<details><summary>📖 ছোট গল্প</summary><h3>সত্যবাদী রিমি</h3><p>রিমি খেলতে গিয়ে একটি ফুলদানি ভেঙে ফেলল। ভয় পেলেও সে মাকে সত্যি কথা বলল। মা খুশি হয়ে বললেন, “সত্যি বলতে সাহস লাগে।”</p><h3>ছোট চারাগাছ</h3><p>রাফি একটি চারা লাগিয়ে রোজ পানি দিত। অনেক দিন পর গাছটি বড় হয়ে ছায়া দিল। রাফি শিখল, যত্ন আর ধৈর্য ফল দেয়।</p></details>
+<script>
+const $=i=>document.getElementById(i),bn=n=>n.toLocaleString('bn-BD'),btn=(p,t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>f(b);p.append(b);return b};
+for(const c of 'অআইঈউঊঋএঐওঔকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহABCDEFGHIJKLMNOPQRSTUVWXYZ')btn($('abc'),c,()=>{$('big').textContent=c;try{const u=new SpeechSynthesisUtterance(c);u.lang=/[A-Z]/.test(c)?'en-US':'bn-BD';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}});
+for(let i=2;i<=20;i++)$('tn').add(new Option(bn(i)+' এর নামতা',i));
+($('tn').onchange=()=>{const n=+$('tn').value;$('tt').innerText=[...Array(10)].map((_,i)=>`${bn(n)} × ${bn(i+1)} = ${bn(n*(i+1))}`).join('\n')})();
+let x,y,s=0;const next=()=>{x=1+Math.random()*20|0;y=1+Math.random()*20|0;$('q').textContent=`${bn(x)} + ${bn(y)} = ?`;$('ans').value=''};next();
+$('chk').onclick=()=>{if(+$('ans').value===x+y){s++;$('sc').textContent='সাবাশ! স্কোর '+bn(s);next()}else $('sc').textContent='আবার চেষ্টা করো'};
+for(const [q,a] of [['বাংলাদেশের রাজধানী?','ঢাকা'],['ওমানের রাজধানী?','মাস্কাট'],['জাতীয় ফুল?','শাপলা'],['জাতীয় পাখি?','দোয়েল'],['জাতীয় পশু?','রয়েল বেঙ্গল টাইগার'],['জাতীয় ফল?','কাঁঠাল'],['জাতীয় মাছ?','ইলিশ'],['স্বাধীনতা দিবস?','২৬ মার্চ'],['বিজয় দিবস?','১৬ ডিসেম্বর'],['শহিদ দিবস?','২১ ফেব্রুয়ারি'],['সূর্য কোন দিকে ওঠে?','পূর্ব দিকে'],['এক সপ্তাহে কয় দিন?','৭ দিন']]){btn($('gk'),q,b=>b.textContent=q+' — '+a)}
+const deal=()=>{let open=[];$('mem').textContent='';[...'🐯🐘🦜🐟🍎🌺🚗⭐'].flatMap?0:0;const e=['🐯','🐘','🦜','🐟','🍎','🌺','🚗','⭐'];[...e,...e].sort(()=>Math.random()-.5).forEach(v=>btn($('mem'),'❓',b=>{if(open.length>1||b.textContent!=='❓')return;b.textContent=v;open.push([b,v]);if(open.length===2){if(open[0][1]===open[1][1])open=[];else setTimeout(()=>{open.forEach(o=>o[0].textContent='❓');open=[]},800)}}))};deal();$('re').onclick=deal;
+const cv=$('cv'),c=cv.getContext('2d');let d=false;const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*500/r.width,(e.clientY-r.top)*500/r.height]};
+cv.onpointerdown=e=>{d=true;c.beginPath();c.moveTo(...pt(e))};cv.onpointermove=e=>{if(!d)return;c.lineTo(...pt(e));c.strokeStyle=$('col').value;c.lineWidth=6;c.lineCap='round';c.stroke()};cv.onpointerup=cv.onpointercancel=()=>d=false;$('clr').onclick=()=>c.clearRect(0,0,500,500);
+</script></body></html>
