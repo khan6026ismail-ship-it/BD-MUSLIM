@@ -1,8 +1,10 @@
-const CACHE_NAME = 'ekhanei-sob-v67';
+const CACHE_NAME = 'ekhanei-sob-v69';
 
 const APP_SHELL_URLS = [
   './',
   './index.html',
+  './tools.html',
+  './privacy.html',
   './manifest.json',
   './logo-dome.png',
   './pwa-192x192.png',
@@ -11,7 +13,6 @@ const APP_SHELL_URLS = [
   './apple-touch-icon.png',
   './favicon-32x32.png',
   './favicon-64x64.png',
-  './favicon.ico',
 ];
 
 // Automatically populated with built ./assets/* chunks during Vite/Netlify build
@@ -169,6 +170,11 @@ self.addEventListener('fetch', (event) => {
 
   // Navigation requests: Fast 2s network race with instant cached index.html fallback when slow/offline
   if (request.mode === 'navigate') {
+    if (url.pathname.endsWith('/privacy.html')) return;
+    if (url.pathname.endsWith('/tools.html')) {
+      event.respondWith(fetch(request).catch(async () => (await caches.match('./tools.html')) || Response.error()));
+      return;
+    }
     event.respondWith(
       (async () => {
         const cachedIndex = (await caches.match('./index.html')) || (await caches.match('./'));

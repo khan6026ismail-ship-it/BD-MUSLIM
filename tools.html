@@ -1,0 +1,27 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>দরকারি সেবা | এখানেই সব</title>
+<style>body{margin:0;font-family:sans-serif;background:#f2f7f3;color:#12261a;line-height:1.6}header{background:#0b5d2a;color:#fff;padding:12px 16px}header a{color:#ffc928}main{max-width:600px;margin:auto;padding:12px}
+section{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px}h2{margin:0 0 8px;font-size:19px}input,select,button,.b{font:inherit;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #bbc;width:100%;margin:3px 0}
+button,.b{background:#0b5d2a;color:#fff;border:0;display:block;text-align:center;text-decoration:none}.row{display:flex;gap:6px;align-items:center;border-top:1px solid #eee;padding:6px 0}.row span{flex:1}.row button{width:auto}</style></head><body>
+<header><a href="./">← হোম</a> · <b>দরকারি সেবা</b></header><main>
+<section><h2>জরুরি কল</h2><a class="b" href="tel:999">৯৯৯ — পুলিশ, ফায়ার, অ্যাম্বুলেন্স</a><a class="b" href="tel:333">৩৩৩ — সরকারি তথ্য সেবা</a><a class="b" href="tel:16263">১৬২৬৩ — স্বাস্থ্য বাতায়ন</a><a class="b" href="tel:109">১০৯ — নারী ও শিশু সহায়তা</a></section>
+<section><h2>রিমাইন্ডার</h2><p>অ্যালার্ম পেতে এই পেজটি খোলা রাখতে হবে।</p><form id="f">
+<select id="type"><option value="monthly">বিল / ভাড়া (প্রতি মাসে)</option><option value="daily">ওষুধ (প্রতিদিন)</option><option value="once">রিচার্জ / ডেটা প্যাক / কাগজের মেয়াদ</option></select>
+<input id="name" required maxlength="80" placeholder="নাম (যেমন: বিদ্যুৎ বিল)"><input id="date" type="date" required><input id="time" type="time" value="09:00" required><button>যোগ করুন</button></form><div id="list"></div></section>
+<section><h2>সরকারি সেবা</h2><a class="b" href="https://bdris.gov.bd" rel="noopener">জন্ম নিবন্ধন</a><a class="b" href="https://services.nidw.gov.bd" rel="noopener">জাতীয় পরিচয়পত্র</a><a class="b" href="https://www.epassport.gov.bd" rel="noopener">ই-পাসপোর্ট</a><a class="b" href="https://land.gov.bd" rel="noopener">ভূমি সেবা</a></section>
+<section><h2>গোপনীয়তা</h2><p>এই পেজের রিমাইন্ডার শুধু আপনার ফোনের ব্রাউজারে জমা থাকে। ব্রাউজারের ডেটা মুছলে এগুলোও মুছে যাবে।</p><a href="./privacy.html">পুরো প্রাইভেসি পলিসি</a></section></main>
+<script>
+const K='ekh_tools_v1',$=s=>document.querySelector(s);let a=[];try{a=JSON.parse(localStorage[K]||'[]')}catch(e){}
+const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const save=()=>{try{localStorage[K]=JSON.stringify(a)}catch(e){alert('সেভ হয়নি')}draw()};
+function period(r){return r.type==='monthly'?today().slice(0,7):today()}
+function isToday(r){const t=today();if(r.type==='once')return r.date===t;if(t<r.date)return false;if(r.type==='daily')return true;const d=new Date(),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();return d.getDate()===Math.min(+r.date.slice(8),last)}
+function draw(){const L=$('#list');L.textContent='';a.forEach((r,i)=>{const row=document.createElement('div');row.className='row';const s=document.createElement('span');
+s.textContent=r.name+' · '+({monthly:'মাসিক, শুরু ',daily:'প্রতিদিন, শুরু ',once:''})[r.type]+r.date+' '+r.time+(r.done===period(r)?' ✅':'');row.append(s);
+[['✔',()=>{r.done=period(r);save()}],['✖',()=>{if(confirm('মুছবেন?')){a.splice(i,1);save()}}]].forEach(([t,fn])=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;row.append(b)});L.append(row)})}
+$('#date').value=today();
+$('#f').onsubmit=e=>{e.preventDefault();a.push({type:$('#type').value,name:$('#name').value,date:$('#date').value,time:$('#time').value});$('#name').value='';if(window.Notification)Notification.requestPermission();save()};
+function ring(t){try{const c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.start();o.stop(c.currentTime+1)}catch(e){}
+ navigator.serviceWorker?.controller?.postMessage({type:'SHOW_OS_NOTIFICATION',payload:{title:'রিমাইন্ডার',body:t}});setTimeout(()=>alert('⏰ '+t),100)}
+setInterval(()=>{const d=new Date(),now=pad(d.getHours())+':'+pad(d.getMinutes());for(const r of a)if(isToday(r)&&r.time<=now&&r.fired!==today()&&r.done!==period(r)){r.fired=today();save();ring(r.name)}},5000);
+draw();
+</script></body></html>
