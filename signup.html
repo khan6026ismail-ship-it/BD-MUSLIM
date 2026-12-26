@@ -3,93 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>অ্যাকাউন্ট তৈরি ও লগইন — এখানেই সব</title>
+  <title>নিরাপদ অ্যাকাউন্ট তৈরি ও লগইন — এখানেই সব</title>
   <meta name="theme-color" content="#059669" />
-  <link rel="icon" href="./favicon-64x64.png" />
+  <link rel="icon" href="./favicon-64x64.png?v=75" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=75" />
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, 'Hind Siliguri', sans-serif; background: #f1f5f4; color: #0f172a; line-height: 1.55; font-size: 14px; }
-    .wrap { max-width: 520px; margin: 0 auto; padding: 16px 14px 48px; }
-    header { background: linear-gradient(135deg, #059669, #0f766e); color: #fff; border-radius: 18px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .btn { border: 0; border-radius: 12px; padding: 11px 16px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: .95rem; width: 100%; }
-    .btn-sm { width: auto; padding: 8px 12px; font-size: .85rem; }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Hind Siliguri', sans-serif; background: linear-gradient(160deg, #ecfdf5 0%, #f8fafc 45%, #f0fdfa 100%); color: #0f172a; line-height: 1.55; font-size: 14px; min-height: 100vh; }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 18px 14px 48px; }
+    header { background: linear-gradient(135deg, #059669, #0f766e); color: #fff; border-radius: 22px; padding: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 14px 30px -12px rgba(5,150,105,.55); }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand img { width: 46px; height: 46px; border-radius: 13px; background: #fff; object-fit: contain; padding: 2px; box-shadow: 0 4px 12px rgba(0,0,0,.15); flex-shrink: 0; }
+    .btn { border: 0; border-radius: 13px; padding: 12px 16px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: .95rem; width: 100%; transition: transform .12s, background .15s; font-family: inherit; }
+    .btn:active { transform: scale(.985); }
+    .btn:disabled { opacity: .65; cursor: not-allowed; }
+    .btn-sm { width: auto; padding: 8px 13px; font-size: .84rem; border-radius: 11px; }
     .btn-white { background: #fff; color: #065f46; }
-    .btn-green { background: #059669; color: #fff; }
-    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-google { background: #fff; color: #0f172a; border: 2px solid #059669; box-shadow: 0 8px 20px -10px rgba(5,150,105,.45); min-height: 52px; font-size: 1rem; }
+    .btn-google:hover { background: #ecfdf5; }
+    .btn-green { background: linear-gradient(135deg, #059669, #0d9488); color: #fff; min-height: 50px; box-shadow: 0 8px 18px -10px rgba(5,150,105,.65); }
     .btn-soft { background: #e2e8f0; color: #0f172a; }
-    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 18px; margin-top: 14px; }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .tab { padding: 10px; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #f8fafc; font-weight: 800; cursor: pointer; }
-    .tab.active { background: #059669; color: #fff; border-color: #059669; }
-    label { display: block; margin-bottom: 12px; font-weight: 800; font-size: .92rem; }
-    input { width: 100%; margin-top: 5px; padding: 11px 12px; border-radius: 11px; border: 1.5px solid #cbd5e1; font-size: .98rem; font-family: inherit; }
-    .msg { padding: 10px 12px; border-radius: 11px; font-weight: 700; margin-top: 10px; display: none; }
+    .card { background: #fff; border: 1px solid #d1fae5; border-radius: 22px; padding: 20px; margin-top: 16px; box-shadow: 0 12px 32px -18px rgba(15,23,42,.22); }
+    .free-note { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 13px; padding: 10px 13px; font-size: .86rem; font-weight: 700; margin-bottom: 14px; }
+    .divider { display: flex; align-items: center; gap: 10px; margin: 16px 0 14px; color: #64748b; font-size: .8rem; font-weight: 800; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #cbd5e1; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; background: #f1f5f9; border-radius: 13px; margin-bottom: 14px; }
+    .tab { padding: 9px; border-radius: 10px; border: 0; background: transparent; font-weight: 800; cursor: pointer; color: #475569; font-family: inherit; font-size: .9rem; }
+    .tab.active { background: #059669; color: #fff; box-shadow: 0 4px 10px -4px rgba(5,150,105,.6); }
+    label { display: block; margin-bottom: 11px; font-weight: 800; font-size: .88rem; color: #1e293b; }
+    input { width: 100%; margin-top: 4px; padding: 11px 13px; border-radius: 12px; border: 1.5px solid #cbd5e1; font-size: .96rem; font-family: inherit; background: #f8fafc; outline: none; }
+    input:focus { border-color: #059669; background: #fff; }
+    .link-btn { background: none; border: 0; color: #059669; font-weight: 800; font-size: .83rem; cursor: pointer; padding: 0; text-decoration: underline; font-family: inherit; }
+    .msg { padding: 10px 13px; border-radius: 12px; font-weight: 700; margin-top: 12px; display: none; font-size: .88rem; }
     .msg.ok { display: block; background: #ecfdf5; border: 1px solid #34d399; color: #065f46; }
     .msg.err { display: block; background: #fef2f2; border: 1px solid #f87171; color: #991b1b; }
-    .note { font-size: .84rem; color: #475569; margin-top: 8px; }
+    .note { font-size: .81rem; color: #475569; margin-top: 10px; text-align: center; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div>
-        <h1 style="margin:0;font-size:1.3rem;">👤 অ্যাকাউন্ট তৈরি ও লগইন</h1>
-        <div style="font-size:.82rem;opacity:.95;">গুগল ছাড়াই মোবাইল + পাসওয়ার্ডে নিরাপদ অ্যাকাউন্ট</div>
+      <div class="brand">
+        <img src="./logo-dome.png?v=75" alt="Ekhanei Sob" />
+        <div>
+          <h1 style="margin:0;font-size:1.22rem;line-height:1.2;">নিরাপদ অ্যাকাউন্ট</h1>
+          <div style="font-size:.78rem;opacity:.92;">১০০% ফ্রি · যাচাইকৃত ও ঝামেলামুক্ত</div>
+        </div>
       </div>
       <a class="btn btn-sm btn-white" href="./index.html">← হোম</a>
     </header>
 
     <div class="card">
+      <div class="free-note">
+        ✓ অ্যাপটি পুরোপুরি ফ্রি — অ্যাকাউন্ট করা বাধ্যতামূলক নয়। ভুয়া বা অন্যের নম্বর ব্যবহার বন্ধ রাখতে শুধু যাচাইকৃত Google ও আসল জিমেইল চালু রাখা হয়েছে।
+      </div>
+
+      <!-- PRIMARY: 1-Tap Verified Google Sign-In -->
+      <button class="btn btn-google" id="googleBtn" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.83Z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.9l-3.88-3c-1.07.72-2.45 1.15-4.05 1.15-3.12 0-5.76-2.1-6.7-4.93H1.29v3.1A12 12 0 0 0 12 24Z"/>
+          <path fill="#FBBC05" d="M5.3 14.32a7.2 7.2 0 0 1 0-4.64V6.58H1.29a12 12 0 0 0 0 10.84l4.01-3.1Z"/>
+          <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.6 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.58l4.01 3.1c.94-2.83 3.58-4.93 6.7-4.93Z"/>
+        </svg>
+        <span id="googleBtnTxt">Google দিয়ে এক-ক্লিকে প্রবেশ ✓</span>
+      </button>
+
+      <div class="divider">অথবা আসল জিমেইল ও পাসওয়ার্ড</div>
+
       <div class="tabs">
         <button class="tab active" id="tabSignup" type="button">নতুন অ্যাকাউন্ট</button>
-        <button class="tab" id="tabLogin" type="button">লগইন করুন</button>
+        <button class="tab" id="tabLogin" type="button">লগ ইন</button>
       </div>
 
-      <!-- SIGNUP: Name -> Password -> Mobile -> Optional Gmail at the VERY BOTTOM -->
+      <!-- SIGNUP: Name + Real Gmail + Password -->
       <form id="signupForm">
-        <label>১. আপনার নাম *
+        <label>আপনার নাম *
           <input id="suName" type="text" required minlength="2" placeholder="যেমন: মো. ইসমাইল হোসেন" />
         </label>
-        <label>২. পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)
-          <input id="suPass" type="password" required minlength="6" placeholder="গোপন পাসওয়ার্ড লিখুন" />
+        <label>আসল জিমেইল / ইমেইল *
+          <input id="suEmail" type="email" required placeholder="name@gmail.com" />
         </label>
-        <label>৩. মোবাইল নম্বর * (১১ ডিজিট)
-          <input id="suPhone" type="tel" required placeholder="01XXXXXXXXX" />
-        </label>
-        <label style="color:#475569;margin-top:6px;">৪. জিমেইল (ঐচ্ছিক — না দিলেও চলবে)
-          <input id="suEmail" type="email" placeholder="name@gmail.com (ঐচ্ছিক)" />
+        <label>পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)
+          <input id="suPass" type="password" required minlength="6" placeholder="গোপন পাসওয়ার্ড লিখুন" />
         </label>
         <button class="btn btn-green" id="suBtn" type="submit">অ্যাকাউন্ট তৈরি করুন ✓</button>
-        <div class="note">🔒 আপনার পাসওয়ার্ড কখনোই সাধারণ টেক্সট হিসেবে সংরক্ষণ করা হয় না।</div>
       </form>
 
-      <!-- LOGIN: Mobile + Password -->
+      <!-- LOGIN: Real Gmail + Password -->
       <form id="loginForm" style="display:none;">
-        <label>মোবাইল নম্বর (অথবা জিমেইল) *
-          <input id="liId" type="text" required placeholder="01XXXXXXXXX" />
+        <label>জিমেইল / ইমেইল *
+          <input id="liEmail" type="email" required placeholder="name@gmail.com" />
         </label>
-        <label>পাসওয়ার্ড *
-          <input id="liPass" type="password" required minlength="6" placeholder="আপনার পাসওয়ার্ড" />
+        <label>পাসওয়ার্ড *
+          <input id="liPass" type="password" required minlength="6" placeholder="আপনার পাসওয়ার্ড" />
         </label>
-        <button class="btn btn-green" id="liBtn" type="submit">লগইন করুন</button>
-      </form>
-
-      <!-- Optional OTP -->
-      <div style="border-top:1px solid #e2e8f0;margin-top:16px;padding-top:14px;">
-        <div style="font-weight:800;font-size:.9rem;margin-bottom:8px;">ঐচ্ছিক: মোবাইল OTP যাচাই</div>
-        <div id="recaptcha-box"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-soft btn-sm" id="otpSendBtn" type="button">OTP পাঠান</button>
-          <input id="otpCode" type="text" inputmode="numeric" maxlength="6" placeholder="৬ সংখ্যার OTP" style="flex:1;margin:0;display:none;" />
-          <button class="btn btn-dark btn-sm" id="otpVerifyBtn" type="button" style="display:none;">যাচাই</button>
+        <div style="text-align:right;margin:-6px 0 12px;">
+          <button class="link-btn" id="forgotBtn" type="button">পাসওয়ার্ড ভুলে গেছেন?</button>
         </div>
-      </div>
+        <button class="btn btn-green" id="liBtn" type="submit">লগ ইন করুন ✓</button>
+      </form>
 
       <div id="msgBox" class="msg"></div>
+      <div class="note">🔒 OTP বা SMS চার্জ লাগে না। আপনার পাসওয়ার্ড এনক্রিপ্টেড থাকে।</div>
 
-      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+      <div style="display:flex;gap:8px;margin-top:16px;justify-content:center;flex-wrap:wrap;">
         <a class="btn btn-soft btn-sm" href="./account.html">আমার অ্যাকাউন্ট / মুছুন</a>
-        <a class="btn btn-soft btn-sm" href="./privacy.html">গোপনীয়তা নীতি</a>
+        <a class="btn btn-soft btn-sm" href="./privacy.html">গোপনীয়তা নীতি</a>
       </div>
     </div>
   </div>
@@ -98,11 +118,13 @@
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
     import {
       getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
       createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      sendEmailVerification,
       updateProfile,
-      RecaptchaVerifier,
-      signInWithPhoneNumber,
     } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
     import {
       getFirestore,
@@ -121,15 +143,12 @@
     });
     const auth = getAuth(app);
     const db = getFirestore(app, 'ai-studio-android-islambd-0dead743-f72a-43f2-aef4-ab7977e171e2');
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
 
     const msgBox = document.getElementById('msgBox');
     const showMsg = (txt, ok = true) => { msgBox.textContent = txt; msgBox.className = `msg ${ok ? 'ok' : 'err'}`; };
-    const normPhone = (raw) => {
-      const d = String(raw || '').replace(/[^\d]/g, '');
-      if (d.startsWith('8801') && d.length === 13) return d.slice(2);
-      return d;
-    };
-    const isBdPhone = (p) => /^01[3-9][0-9]{8}$/.test(p);
+    const isValidEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e || '').trim().toLowerCase());
 
     const tabSignup = document.getElementById('tabSignup');
     const tabLogin = document.getElementById('tabLogin');
@@ -138,102 +157,104 @@
     tabSignup.onclick = () => { tabSignup.classList.add('active'); tabLogin.classList.remove('active'); suForm.style.display = 'block'; liForm.style.display = 'none'; msgBox.className = 'msg'; };
     tabLogin.onclick = () => { tabLogin.classList.add('active'); tabSignup.classList.remove('active'); liForm.style.display = 'block'; suForm.style.display = 'none'; msgBox.className = 'msg'; };
 
-    const saveLocalProfile = (uid, name, phone, email) => {
+    const saveLocalProfile = (uid, name, email) => {
       try {
-        localStorage.setItem('ids_customer_profile_v1', JSON.stringify({ id: uid, customerName: name, phone, gmail: email || '', updatedAt: new Date().toISOString() }));
+        localStorage.setItem('ids_customer_profile_v1', JSON.stringify({ id: uid, customerName: name, gmail: email || '', updatedAt: new Date().toISOString() }));
       } catch {}
+    };
+
+    const googleBtn = document.getElementById('googleBtn');
+    const googleBtnTxt = document.getElementById('googleBtnTxt');
+    googleBtn.onclick = async () => {
+      googleBtn.disabled = true;
+      googleBtnTxt.textContent = 'Google খুলছে...';
+      try {
+        const cred = await signInWithPopup(auth, googleProvider);
+        const email = (cred.user.email || '').trim().toLowerCase();
+        const name = (cred.user.displayName || email.split('@')[0] || 'সদস্য').slice(0, 100);
+        await setDoc(doc(db, 'accounts', cred.user.uid), {
+          uid: cred.user.uid,
+          name,
+          email,
+          updatedAt: serverTimestamp(),
+        }, { merge: true }).catch(() => {});
+        saveLocalProfile(cred.user.uid, name, email);
+        showMsg(`মাশাল্লাহ ${name}! যাচাইকৃত Google লগইন সফল ✓`);
+        setTimeout(() => { window.location.href = './account.html'; }, 800);
+      } catch (err) {
+        const code = err?.code || '';
+        if (code === 'auth/unauthorized-domain') {
+          showMsg(`এই ডোমেইনটি (${window.location.hostname}) Firebase Authorized domains-এ যোগ করুন।`, false);
+        } else if (code === 'auth/popup-closed-by-user') {
+          showMsg('Google উইন্ডো বন্ধ করা হয়েছে। আবার চেষ্টা করুন।', false);
+        } else {
+          showMsg(`Google সাইন-ইন সম্পন্ন হয়নি: ${err?.message || code}`, false);
+        }
+      } finally {
+        googleBtn.disabled = false;
+        googleBtnTxt.textContent = 'Google দিয়ে এক-ক্লিকে প্রবেশ ✓';
+      }
     };
 
     suForm.onsubmit = async (e) => {
       e.preventDefault();
       const name = document.getElementById('suName').value.trim();
+      const email = document.getElementById('suEmail').value.trim().toLowerCase();
       const pass = document.getElementById('suPass').value;
-      const phone = normPhone(document.getElementById('suPhone').value);
-      const emailOpt = document.getElementById('suEmail').value.trim().toLowerCase();
 
       if (name.length < 2) return showMsg('সঠিক নাম লিখুন।', false);
-      if (pass.length < 6) return showMsg('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।', false);
-      if (!isBdPhone(phone)) return showMsg('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (013–019)।', false);
+      if (!isValidEmail(email)) return showMsg('সঠিক জিমেইল / ইমেইল ঠিকানা লিখুন।', false);
+      if (pass.length < 6) return showMsg('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।', false);
 
-      const authEmail = emailOpt && emailOpt.includes('@') ? emailOpt : `${phone}@phone.ekhanei.local`;
       try {
-        const cred = await createUserWithEmailAndPassword(auth, authEmail, pass);
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
         await updateProfile(cred.user, { displayName: name }).catch(() => {});
-        const payload = {
+        await sendEmailVerification(cred.user).catch(() => {});
+        await setDoc(doc(db, 'accounts', cred.user.uid), {
           uid: cred.user.uid,
           name: name.slice(0, 100),
-          phone,
+          email: email.slice(0, 120),
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
-        };
-        if (emailOpt && emailOpt.includes('@')) payload.email = emailOpt.slice(0, 120);
-        await setDoc(doc(db, 'accounts', cred.user.uid), payload);
-        saveLocalProfile(cred.user.uid, name, phone, emailOpt);
-        showMsg(`মাশাল্লাহ ${name}! আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে ✓`);
+        }).catch(() => {});
+        saveLocalProfile(cred.user.uid, name, email);
+        showMsg(`মাশাল্লাহ ${name}! আপনার অ্যাকাউন্ট তৈরি হয়েছে ✓ (ইমেইলে যাচাই লিংক পাঠানো হয়েছে)`);
         setTimeout(() => { window.location.href = './account.html'; }, 1000);
       } catch (err) {
         const code = err?.code || '';
         if (code === 'auth/email-already-in-use') {
-          showMsg('এই মোবাইল/জিমেইল দিয়ে আগেই অ্যাকাউন্ট আছে। লগইন ট্যাবে চেষ্টা করুন।', false);
+          showMsg('এই জিমেইল দিয়ে আগেই অ্যাকাউন্ট আছে। লগ ইন ট্যাব অথবা Google বাটন ব্যবহার করুন।', false);
         } else if (code === 'auth/operation-not-allowed') {
-          showMsg('Firebase Console-এ Email/Password চালু করা নেই। চালু করলে অনলাইন লগইন কাজ করবে।', false);
+          showMsg('Email/Password চালু করা নেই। অনুগ্রহ করে উপরের Google বাটনে ক্লিক করুন।', false);
         } else {
-          showMsg(`অ্যাকাউন্ট তৈরি করা যায়নি: ${err?.message || code}`, false);
+          showMsg(`অ্যাকাউন্ট তৈরি করা যায়নি: ${err?.message || code}`, false);
         }
       }
     };
 
     liForm.onsubmit = async (e) => {
       e.preventDefault();
-      const rawId = document.getElementById('liId').value.trim();
+      const email = document.getElementById('liEmail').value.trim().toLowerCase();
       const pass = document.getElementById('liPass').value;
-      const phone = normPhone(rawId);
-      const authEmail = rawId.includes('@') ? rawId.toLowerCase() : `${phone}@phone.ekhanei.local`;
+      if (!isValidEmail(email)) return showMsg('সঠিক জিমেইল / ইমেইল লিখুন।', false);
       try {
-        const cred = await signInWithEmailAndPassword(auth, authEmail, pass);
-        saveLocalProfile(cred.user.uid, cred.user.displayName || 'সদস্য', isBdPhone(phone) ? phone : '', rawId.includes('@') ? rawId : '');
-        showMsg('লগইন সফল হয়েছে ✓');
+        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        saveLocalProfile(cred.user.uid, cred.user.displayName || email.split('@')[0], email);
+        showMsg('লগ ইন সফল হয়েছে ✓');
         setTimeout(() => { window.location.href = './account.html'; }, 800);
-      } catch (err) {
-        showMsg('মোবাইল/জিমেইল বা পাসওয়ার্ড সঠিক নয়।', false);
-      }
-    };
-
-    let otpConfirm = null;
-    document.getElementById('otpSendBtn').onclick = async () => {
-      const phone = normPhone(document.getElementById('suPhone').value || document.getElementById('liId').value);
-      if (!isBdPhone(phone)) return showMsg('আগে সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।', false);
-      try {
-        if (!window._recaptcha) {
-          window._recaptcha = new RecaptchaVerifier(auth, 'recaptcha-box', { size: 'invisible' });
-        }
-        otpConfirm = await signInWithPhoneNumber(auth, `+88${phone}`, window._recaptcha);
-        document.getElementById('otpCode').style.display = 'block';
-        document.getElementById('otpVerifyBtn').style.display = 'inline-flex';
-        showMsg(`${phone} নম্বরে OTP পাঠানো হয়েছে ✓`);
-      } catch (err) {
-        showMsg(`OTP পাঠানো যায়নি (${err?.code || 'provider_off'})। নাম+পাসওয়ার্ড+মোবাইল ব্যবহার করুন।`, false);
-      }
-    };
-
-    document.getElementById('otpVerifyBtn').onclick = async () => {
-      if (!otpConfirm) return;
-      const code = document.getElementById('otpCode').value.trim();
-      const name = document.getElementById('suName').value.trim() || 'সদস্য';
-      const phone = normPhone(document.getElementById('suPhone').value || document.getElementById('liId').value);
-      try {
-        const cred = await otpConfirm.confirm(code);
-        await setDoc(doc(db, 'accounts', cred.user.uid), {
-          uid: cred.user.uid,
-          name: name.slice(0, 100),
-          phone,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        }, { merge: true });
-        saveLocalProfile(cred.user.uid, name, phone, '');
-        showMsg('OTP যাচাই সম্পন্ন হয়েছে ✓');
       } catch {
-        showMsg('ভুল OTP কোড। আবার চেষ্টা করুন।', false);
+        showMsg('জিমেইল বা পাসওয়ার্ড সঠিক নয়। চাইলে Google বাটনে প্রবেশ করুন।', false);
+      }
+    };
+
+    document.getElementById('forgotBtn').onclick = async () => {
+      const email = document.getElementById('liEmail').value.trim().toLowerCase();
+      if (!isValidEmail(email)) return showMsg('আগে উপরের ঘরে আপনার জিমেইল লিখুন।', false);
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showMsg('পাসওয়ার্ড রিসেট লিংক আপনার জিমেইলে পাঠানো হয়েছে ✓');
+      } catch {
+        showMsg('রিসেট লিংক পাঠানো যায়নি। জিমেইলটি সঠিক আছে কি না দেখুন।', false);
       }
     };
   </script>
