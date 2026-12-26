@@ -1,9 +1,13 @@
-const CACHE_NAME = 'ekhanei-sob-v75';
+const CACHE_NAME = 'ekhanei-sob-v71';
 
 const APP_SHELL_URLS = [
   './',
   './index.html',
   './tools.html',
+  './kids.html',
+  './care.html',
+  './signup.html',
+  './account.html',
   './privacy.html',
   './manifest.json',
   './logo-dome.png',
@@ -170,11 +174,6 @@ self.addEventListener('fetch', (event) => {
 
   // Navigation requests: Fast 2s network race with instant cached index.html fallback when slow/offline
   if (request.mode === 'navigate') {
-    if (/\/(privacy|account|admin|kids|care|signup)\.html$/.test(url.pathname)) return;
-    if (url.pathname.endsWith('/tools.html')) {
-      event.respondWith(fetch(request).catch(async () => (await caches.match('./tools.html')) || Response.error()));
-      return;
-    }
     event.respondWith(
       (async () => {
         const cachedIndex = (await caches.match('./index.html')) || (await caches.match('./'));

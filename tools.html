@@ -1,51 +1,623 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>দরকারি সেবা | এখানেই সব</title>
-<style>body{margin:0;font-family:sans-serif;background:#f2f7f3;color:#12261a;line-height:1.6}header{background:#0b5d2a;color:#fff;padding:12px 16px}header a{color:#ffc928}main{max-width:600px;margin:auto;padding:12px}
-section{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px}h2{margin:0 0 8px;font-size:19px}input,select,button,.b{font:inherit;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #bbc;width:100%;margin:3px 0}
-button,.b{background:#0b5d2a;color:#fff;border:0;display:block;text-align:center;text-decoration:none}.row{display:flex;gap:6px;align-items:center;border-top:1px solid #eee;padding:6px 0}.row span{flex:1}.row button{width:auto}</style></head><body>
-<header><a href="./">← হোম</a> · <b>দরকারি সেবা</b></header><main><a class="b" href="./signup.html">👤 অ্যাকাউন্ট খুলুন / লগইন</a><a class="b" href="./kids.html">🎒 বাচ্চাদের নতুন পাঠশালা</a><a class="b" href="./care.html">👨‍👩‍👧 পরিবারের যত্ন</a>
-<section id="ns" hidden><h2>ঘোষণা</h2><div id="nl"></div></section><section><h2>জরুরি কল</h2><a class="b" href="tel:999">৯৯৯ — পুলিশ, ফায়ার, অ্যাম্বুলেন্স</a><a class="b" href="tel:333">৩৩৩ — সরকারি তথ্য সেবা</a><a class="b" href="tel:16263">১৬২৬৩ — স্বাস্থ্য বাতায়ন</a><a class="b" href="tel:109">১০৯ — নারী ও শিশু সহায়তা</a></section>
-<section><h2>রিমাইন্ডার</h2><p>অ্যালার্ম পেতে এই পেজটি খোলা রাখতে হবে।</p><form id="f">
-<select id="type"><option value="monthly">বিল / ভাড়া (প্রতি মাসে)</option><option value="daily">ওষুধ (প্রতিদিন)</option><option value="once">রিচার্জ / ডেটা প্যাক / কাগজের মেয়াদ</option></select>
-<input id="name" required maxlength="80" placeholder="নাম (যেমন: বিদ্যুৎ বিল)"><input id="date" type="date" required><input id="time" type="time" value="09:00" required><button>যোগ করুন</button></form><div id="list"></div></section>
-<section><h2>সরকারি সেবা</h2><a class="b" href="https://bdris.gov.bd" rel="noopener">জন্ম নিবন্ধন</a><a class="b" href="https://services.nidw.gov.bd" rel="noopener">জাতীয় পরিচয়পত্র</a><a class="b" href="https://www.epassport.gov.bd" rel="noopener">ই-পাসপোর্ট</a><a class="b" href="https://land.gov.bd" rel="noopener">ভূমি সেবা</a></section>
-<section><h2>ওমান</h2><a class="b" href="tel:9999">৯৯৯৯ — ওমান জরুরি সেবা</a><p><b>বাংলাদেশ দূতাবাস, মাস্কাট</b><br>Building 3126-B, Way 3040, Shatti Al Qurum</p><a class="b" href="tel:+96824698336">+968 2469 8336</a><a class="b" href="tel:+96824698098">+968 2469 8098</a><a class="b" href="https://muscat.mofa.gov.bd" rel="noopener">দূতাবাসের ওয়েবসাইট</a></section>
-<section><h2>রিয়াল → টাকা</h2><input id="omr" type="number" step="any" placeholder="কত রিয়াল"><input id="rate" type="number" step="any" placeholder="আজকের রেট (১ রিয়াল = কত টাকা)"><p id="tk"></p></section>
-<section><h2>আবহাওয়া</h2><a class="b" href="https://met.gov.om" rel="noopener">ওমানের আবহাওয়া</a><a class="b" href="https://www.bmd.gov.bd" rel="noopener">বাংলাদেশের আবহাওয়া</a></section>
-<section><h2>বয়স ক্যালকুলেটর</h2><input id="dob" type="date"><p id="age"></p></section>
-<section><h2>রুম/মেস খরচ ভাগ</h2><input id="total" type="number" placeholder="মোট খরচ"><input id="people" type="number" placeholder="কয়জন"><p id="share"></p></section>
-<section><h2>রক্তদাতা</h2><p>দাতার অনুমতি নিয়ে রাখুন। তালিকাটি শুধু আপনার ফোনে থাকবে।</p><form id="bf"><input id="bn" required placeholder="নাম"><select id="bg"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select><input id="bp" type="tel" required placeholder="ফোন নম্বর"><button>যোগ করুন</button></form><div id="blist"></div></section>
-<section><h2>SOS</h2><input id="sosn" type="tel" placeholder="বিপদে যাকে জানাবেন (দেশের কোডসহ)"><button id="sos">🆘 SOS মেসেজ তৈরি করুন</button><p>WhatsApp খুলবে। পাঠাতে Send চাপতে হবে।</p></section>
-<section><h2>গোপনীয়তা</h2><p>এই পেজের রিমাইন্ডার শুধু আপনার ফোনের ব্রাউজারে জমা থাকে। ব্রাউজারের ডেটা মুছলে এগুলোও মুছে যাবে।</p><a href="./privacy.html">পুরো প্রাইভেসি পলিসি</a><br><a href="./account.html">আমার অ্যাকাউন্ট মুছুন</a><br><a href="./admin.html">অ্যাডমিন</a></section></main>
-<script>
-const K='ekh_tools_v1',$=s=>document.querySelector(s);let a=[];try{a=JSON.parse(localStorage[K]||'[]')}catch(e){}
-const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-const save=()=>{try{localStorage[K]=JSON.stringify(a)}catch(e){alert('সেভ হয়নি')}draw()};
-function period(r){return r.type==='monthly'?today().slice(0,7):today()}
-function isToday(r){const t=today();if(r.type==='once')return r.date===t;if(t<r.date)return false;if(r.type==='daily')return true;const d=new Date(),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();return d.getDate()===Math.min(+r.date.slice(8),last)}
-function draw(){const L=$('#list');L.textContent='';a.forEach((r,i)=>{const row=document.createElement('div');row.className='row';const s=document.createElement('span');
-s.textContent=r.name+' · '+({monthly:'মাসিক, শুরু ',daily:'প্রতিদিন, শুরু ',once:''})[r.type]+r.date+' '+r.time+(r.done===period(r)?' ✅':'');row.append(s);
-[['✔',()=>{r.done=period(r);save()}],['✖',()=>{if(confirm('মুছবেন?')){a.splice(i,1);save()}}]].forEach(([t,fn])=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;row.append(b)});L.append(row)})}
-$('#date').value=today();
-$('#f').onsubmit=e=>{e.preventDefault();a.push({type:$('#type').value,name:$('#name').value,date:$('#date').value,time:$('#time').value});$('#name').value='';if(window.Notification)Notification.requestPermission();save()};
-function ring(t){try{const c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.start();o.stop(c.currentTime+1)}catch(e){}
- navigator.serviceWorker?.controller?.postMessage({type:'SHOW_OS_NOTIFICATION',payload:{title:'রিমাইন্ডার',body:t}});setTimeout(()=>alert('⏰ '+t),100)}
-setInterval(()=>{const d=new Date(),now=pad(d.getHours())+':'+pad(d.getMinutes());for(const r of a)if(isToday(r)&&r.time<=now&&r.fired!==today()&&r.done!==period(r)){r.fired=today();save();ring(r.name)}},5000);
-draw();
-</script><script>
-(()=>{const q=s=>document.querySelector(s),n=x=>x.toLocaleString('bn-BD',{maximumFractionDigits:2});
-const get=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch(e){return d}},set=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){alert('সেভ হয়নি')}};
-const money=()=>q('#tk').textContent=q('#omr').value&&q('#rate').value?n(q('#omr').value*q('#rate').value)+' টাকা':'';q('#omr').oninput=q('#rate').oninput=money;
-q('#dob').oninput=()=>{const b=new Date(q('#dob').value+'T00:00'),t=new Date();if(!(b<=t)){q('#age').textContent='';return}let y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),d=t.getDate()-b.getDate();if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate();if(d<0)d=0}if(m<0){y--;m+=12}q('#age').textContent=`${n(y)} বছর ${n(m)} মাস ${n(d)} দিন`};
-q('#total').oninput=q('#people').oninput=()=>{const t=+q('#total').value,p=+q('#people').value;q('#share').textContent=t>0&&p>=1?'জনপ্রতি '+n(t/p)+' (ওমানি রিয়াল বা টাকা, যে হিসাবে লিখেছেন)':''};
-let l=get('ekh_blood_v1',[]);const draw=()=>{const L=q('#blist');L.textContent='';l.forEach((r,i)=>{const row=document.createElement('div');row.className='row';const s=document.createElement('span');s.textContent=r.g+' · '+r.n;const c=document.createElement('a');c.href='tel:'+r.p.replace(/[^\d+]/g,'');c.textContent='কল';const x=document.createElement('button');x.textContent='✖';x.onclick=()=>{if(confirm('মুছবেন?')){l.splice(i,1);set('ekh_blood_v1',l);draw()}};row.append(s,c,x);L.append(row)})};draw();
-q('#bf').onsubmit=e=>{e.preventDefault();l.push({n:q('#bn').value,g:q('#bg').value,p:q('#bp').value});set('ekh_blood_v1',l);e.target.reset();draw()};
-q('#sosn').value=get('ekh_sos_v1','');q('#sosn').oninput=()=>set('ekh_sos_v1',q('#sosn').value);
-q('#sos').onclick=()=>{const num=q('#sosn').value.replace(/\D/g,'');if(!num)return alert('আগে নম্বর দিন');const go=loc=>location.href='https://wa.me/'+num+'?text='+encodeURIComponent('আমি বিপদে আছি, সাহায্য দরকার। '+loc);
-navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>go('আমার অবস্থান: https://maps.google.com/?q='+p.coords.latitude+','+p.coords.longitude),()=>go(''),{timeout:8000}):go('')};
-})();
-</script>
-<script type="module">
-try{const {db,F}=await import('./fb.js');const r=await F.getDocs(F.collection(db,'toolNotices'));const L=document.getElementById('nl');
-r.forEach(d=>{const x=d.data(),p=document.createElement('p');p.textContent=x.title+' — '+(x.body||'');const n=String(x.phone||'').replace(/[^\d+]/g,'');if(n){const c=document.createElement('a');c.href='tel:'+n;c.textContent=' 📞 '+n;p.append(c)}L.append(p)});
-document.getElementById('ns').hidden=r.empty}catch(e){}
-</script></body></html>
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>দরকারি ও জরুরি সেবা — এখানেই সব</title>
+  <meta name="theme-color" content="#059669" />
+  <link rel="icon" href="./favicon-64x64.png" />
+  <style>
+    :root { --bg: #eef4f2; --card: #ffffff; --sub: #f8fafc; --text: #0f172a; --muted: #475569; --accent: #059669; --accent-dark: #065f46; --danger: #dc2626; --border: #cbd5e1; }
+    html.dark { --bg: #08100e; --card: #101b18; --sub: #0b1412; --text: #f1f5f9; --muted: #cbd5e1; --border: #1e3a33; }
+    * { box-sizing: border-box; }
+    html { font-size: 13.5px; }
+    html.big { font-size: 19px; }
+    @media (min-width: 640px) { html:not(.big) { font-size: 15px; } }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Hind Siliguri', sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 14px 14px 52px; }
+    header { background: linear-gradient(135deg, #059669, #0f766e 60%, #0284c7); color: #fff; padding: 16px; border-radius: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 12px 28px rgba(5,150,105,.26); }
+    header h1 { margin: 0; font-size: 1.38rem; font-weight: 900; }
+    header p { margin: 2px 0 0; font-size: .86rem; opacity: .94; }
+    .clock-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+    .clock-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; text-align: center; }
+    .clock-lbl { font-size: .78rem; font-weight: 800; color: var(--muted); }
+    .clock-val { font-size: 1.25rem; font-weight: 900; font-variant-numeric: tabular-nums; color: #059669; }
+    html.dark .clock-val { color: #34d399; }
+    .top-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 0; border-radius: 12px; padding: 9px 13px; font-weight: 800; font-size: .88rem; cursor: pointer; text-decoration: none; font-family: inherit; }
+    .btn:active { transform: scale(.97); }
+    .btn-white { background: #fff; color: #065f46; }
+    .btn-glass { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+    .btn-green { background: var(--accent); color: #fff; }
+    .btn-red { background: var(--danger); color: #fff; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-soft { background: var(--sub); color: var(--text); border: 1px solid var(--border); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-top: 14px; box-shadow: 0 3px 10px rgba(15,23,42,.04); }
+    .card h2 { margin: 0 0 10px; font-size: 1.12rem; font-weight: 900; color: var(--accent-dark); display: flex; align-items: center; gap: 6px; }
+    html.dark .card h2 { color: #34d399; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+    .call-wrap { border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; color: #fff; }
+    .call-card { display: flex; flex-direction: column; gap: 3px; padding: 12px 12px 8px; color: #fff; text-decoration: none; font-weight: 900; }
+    .call-copy { border: 0; background: rgba(0,0,0,.22); color: #fff; padding: 6px; font-size: .78rem; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .call-num { font-size: 1.2rem; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+    .call-lbl { font-size: .79rem; opacity: .95; }
+    .c-red { background: linear-gradient(135deg, #dc2626, #991b1b); }
+    .c-blue { background: linear-gradient(135deg, #2563eb, #1e40af); }
+    .c-teal { background: linear-gradient(135deg, #059669, #0f766e); }
+    .c-pink { background: linear-gradient(135deg, #db2777, #9d174d); }
+    .c-amber { background: linear-gradient(135deg, #d97706, #b45309); }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1.5px solid var(--border); font-size: .94rem; font-family: inherit; background: var(--sub); color: var(--text); }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .item { background: var(--sub); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: .85rem; }
+    .notice { border-left: 4px solid #059669; background: rgba(16,185,129,.1); border-radius: 10px; padding: 10px 12px; }
+    .result-box { background: rgba(16,185,129,.12); border: 1.5px solid #34d399; border-radius: 12px; padding: 10px 12px; font-weight: 800; color: var(--accent-dark); margin-top: 8px; }
+    html.dark .result-box { color: #6ee7b7; }
+    #alarmBanner { display: none; position: fixed; top: 12px; left: 12px; right: 12px; max-width: 520px; margin: 0 auto; z-index: 9999; background: linear-gradient(135deg, #059669, #0d9488); color: #fff; border: 2px solid #fff; border-radius: 18px; padding: 14px 16px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+    #alarmBanner.show { display: block; animation: popIn .25s ease-out; }
+    @keyframes popIn { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    nav.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px; font-weight: 800; font-size: .86rem; z-index: 9998; display: none; }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <!-- Live Floating Alarm Notification Banner -->
+  <div id="alarmBanner" role="alert" aria-live="assertive">
+    <div style="font-weight:900;font-size:1.08rem;" id="alarmTitle">⏰ রিমাইন্ডার অ্যালার্ম!</div>
+    <div style="margin:4px 0 10px;font-size:.92rem;opacity:.95;" id="alarmBody"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-white" id="alarmSnoozeBtn" type="button">১০ মিনিট পর</button>
+      <button class="btn btn-dark" id="alarmStopBtn" type="button">বন্ধ করুন ✓</button>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>🧰 দরকারি ও জরুরি সেবা</h1>
+        <p>জরুরি কল, মাস্কাট দূতাবাস, ডিজিটাল অ্যালার্ম, SOS, রক্তদাতা ও রিয়াল হিসাব</p>
+      </div>
+      <div class="top-btns">
+        <button class="btn btn-glass" id="themeBtn" type="button">🌙</button>
+        <button class="btn btn-white" id="bigBtn" type="button">বড় লেখা</button>
+        <a class="btn btn-dark" href="./index.html">← হোম</a>
+      </div>
+    </header>
+
+    <!-- Live BD + Oman Digital Clock -->
+    <div class="clock-bar">
+      <div class="clock-box">
+        <div class="clock-lbl">🇧🇩 বাংলাদেশ সময়</div>
+        <div class="clock-val" id="bdClock">--:--:--</div>
+      </div>
+      <div class="clock-box">
+        <div class="clock-lbl">🇴🇲 ওমান সময় (মাস্কাট)</div>
+        <div class="clock-val" id="omClock">--:--:--</div>
+      </div>
+    </div>
+
+    <!-- 1. Emergency Calls with 1-tap Call + Copy -->
+    <section class="card">
+      <h2>📞 জরুরি কল নম্বর (বাংলাদেশ ও ওমান)</h2>
+      <div class="grid" id="hotlineGrid"></div>
+    </section>
+
+    <!-- 2. Admin Live Notices from Firestore toolNotices -->
+    <section class="card">
+      <h2>📢 জরুরি ঘোষণা ও আপডেট নম্বর</h2>
+      <div id="noticesBox" class="list"><div class="muted">ঘোষণা লোড হচ্ছে...</div></div>
+    </section>
+
+    <!-- 3. SOS WhatsApp with GPS Location -->
+    <section class="card">
+      <h2>🆘 SOS জরুরি বার্তা (লোকেশনসহ WhatsApp)</h2>
+      <div class="row">
+        <input id="sosPhone" type="tel" placeholder="প্রিয়জনের WhatsApp নম্বর (যেমন 88017...)" />
+        <input id="sosMsg" type="text" value="আমি জরুরি বিপদে আছি, দয়া করে দ্রুত যোগাযোগ করুন!" />
+      </div>
+      <button class="btn btn-red" id="sosBtn" type="button">📍 লোকেশনসহ WhatsApp-এ SOS পাঠান</button>
+      <div id="sosOut" class="muted" style="margin-top:8px;"></div>
+    </section>
+
+    <!-- 4. Smart Digital Reminder Alarm Engine -->
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <h2 style="margin:0;">⏰ স্মার্ট রিমাইন্ডার ও অ্যালার্ম</h2>
+        <div class="top-btns">
+          <button class="btn btn-green" id="permBtn" type="button">🔔 নোটিফিকেশন চালু</button>
+          <button class="btn btn-soft" id="testAlarmBtn" type="button">🔊 টেস্ট অ্যালার্ম</button>
+        </div>
+      </div>
+      <div id="permStatus" class="muted" style="margin-bottom:10px;"></div>
+      <div class="row">
+        <select id="remType">
+          <option value="daily">ওষুধ (প্রতিদিন বাজবে)</option>
+          <option value="monthly">বিল (প্রতি মাসে বাজবে)</option>
+          <option value="once">রিচার্জ / ডেটা প্যাক / মেয়াদ (একবার)</option>
+        </select>
+        <input id="remTitle" type="text" placeholder="যেমন: রাতের ওষুধ / বিদ্যুৎ বিল / পাসপোর্ট মেয়াদ" />
+        <input id="remDate" type="date" />
+        <input id="remTime" type="time" value="09:00" />
+      </div>
+      <button class="btn btn-green" id="addRemBtn" type="button">+ অ্যালার্মসহ সেভ করুন</button>
+      <div id="remList" class="list"></div>
+    </section>
+
+    <!-- 5. Oman Riyal to BDT -->
+    <section class="card">
+      <h2>💱 ওমান রিয়াল → টাকা (OMR → BDT)</h2>
+      <div class="row">
+        <input id="omrAmt" type="number" step="0.01" placeholder="কত রিয়াল (OMR)" value="10" />
+        <input id="omrRate" type="number" step="0.01" placeholder="আজকের রেট (১ OMR = টাকা)" value="315" />
+      </div>
+      <div id="omrOut" class="result-box"></div>
+    </section>
+
+    <!-- 6. Age Calculator & Expense Splitter -->
+    <section class="card">
+      <h2>🎂 বয়স হিসাব ও 🧾 খরচ ভাগ</h2>
+      <div class="row">
+        <input id="birthDate" type="date" />
+        <button class="btn btn-green" id="calcAgeBtn" type="button">বয়স হিসাব করুন</button>
+      </div>
+      <div id="ageOut" class="result-box" style="display:none;"></div>
+      <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;" />
+      <div class="row">
+        <input id="splitTotal" type="number" placeholder="মোট খরচ (টাকা)" />
+        <input id="splitPeople" type="number" min="1" placeholder="কত জন" value="2" />
+        <button class="btn btn-dark" id="splitBtn" type="button">খরচ ভাগ করুন</button>
+      </div>
+      <div id="splitOut" class="result-box" style="display:none;"></div>
+    </section>
+
+    <!-- 7. Blood Donor Local Directory -->
+    <section class="card">
+      <h2>🩸 রক্তদাতা তালিকা (শুধু আপনার ফোনে সংরক্ষিত)</h2>
+      <div class="row">
+        <input id="bdName" type="text" placeholder="দাতার নাম" />
+        <select id="bdGroup">
+          <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+          <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+        </select>
+        <input id="bdPhone" type="tel" placeholder="মোবাইল নম্বর" />
+        <input id="bdArea" type="text" placeholder="এলাকা" />
+      </div>
+      <button class="btn btn-red" id="addDonorBtn" type="button">+ রক্তদাতা যোগ করুন</button>
+      <div id="donorList" class="list"></div>
+    </section>
+
+    <!-- 8. Government Services & Weather Links -->
+    <section class="card">
+      <h2>🌐 সরকারি সেবা ও আবহাওয়া</h2>
+      <div class="grid">
+        <a class="btn btn-soft" href="https://bangladesh.gov.bd/" target="_blank" rel="noopener noreferrer">বাংলাদেশ জাতীয় তথ্য বাতায়ন ↗</a>
+        <a class="btn btn-soft" href="https://www.epassport.gov.bd/" target="_blank" rel="noopener noreferrer">ই-পাসপোর্ট পোর্টাল ↗</a>
+        <a class="btn btn-soft" href="https://everify.bdris.gov.bd/" target="_blank" rel="noopener noreferrer">জন্ম নিবন্ধন যাচাই ↗</a>
+        <a class="btn btn-soft" href="https://services.nidw.gov.bd/" target="_blank" rel="noopener noreferrer">এনআইডি সেবা ↗</a>
+        <a class="btn btn-soft" href="https://bmd.gov.bd/" target="_blank" rel="noopener noreferrer">বাংলাদেশ আবহাওয়া অধিদপ্তর ↗</a>
+        <a class="btn btn-soft" href="https://www.accuweather.com/" target="_blank" rel="noopener noreferrer">লাইভ আবহাওয়া পূর্বাভাস ↗</a>
+      </div>
+    </section>
+
+    <!-- Clean Footer Nav (NO admin or account link inside জরুরি সেবা!) -->
+    <nav class="links">
+      <a class="btn btn-green" href="./kids.html">🎨 বাচ্চাদের পাঠশালা</a>
+      <a class="btn btn-green" href="./care.html">❤️ পরিবারের যত্ন</a>
+      <a class="btn btn-soft" href="./privacy.html">🔒 গোপনীয়তা নীতি</a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const REM_KEY = 'ekhanei_tools_reminders_v1';
+      const FIRED_KEY = 'ekhanei_tools_fired_v1';
+      const DONOR_KEY = 'ekhanei_blood_donors_v1';
+      const PROJECT_ID = 'gen-lang-client-0852305872';
+      const DB_ID = 'ai-studio-android-islambd-0dead743-f72a-43f2-aef4-ab7977e171e2';
+
+      const el = (tag, cls, text) => {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined) node.textContent = String(text);
+        return node;
+      };
+      const loadJson = (k, fb = []) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(fb)); } catch { return fb; } };
+      const saveJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      const showToast = (msg) => {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+      };
+
+      // Theme & Large Text Toggle
+      const themeBtn = document.getElementById('themeBtn');
+      const applyTheme = (dark) => {
+        document.documentElement.classList.toggle('dark', dark);
+        themeBtn.textContent = dark ? '☀️' : '🌙';
+        try { localStorage.setItem('ekhanei_tools_dark', dark ? '1' : '0'); } catch {}
+      };
+      applyTheme(localStorage.getItem('ekhanei_tools_dark') === '1');
+      themeBtn.onclick = () => applyTheme(!document.documentElement.classList.contains('dark'));
+
+      const bigBtn = document.getElementById('bigBtn');
+      const applyBig = (on) => {
+        document.documentElement.classList.toggle('big', on);
+        bigBtn.textContent = on ? 'স্বাভাবিক লেখা' : 'বড় লেখা';
+        try { localStorage.setItem('ekhanei_font_scale_v1', on ? 'large' : 'normal'); } catch {}
+      };
+      applyBig(localStorage.getItem('ekhanei_font_scale_v1') === 'large');
+      bigBtn.onclick = () => applyBig(!document.documentElement.classList.contains('big'));
+
+      // Live BD + Oman Digital Clock
+      const bdClock = document.getElementById('bdClock');
+      const omClock = document.getElementById('omClock');
+      const tickClock = () => {
+        const now = new Date();
+        try {
+          bdClock.textContent = now.toLocaleTimeString('bn-BD', { timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          omClock.textContent = now.toLocaleTimeString('bn-BD', { timeZone: 'Asia/Muscat', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        } catch {
+          bdClock.textContent = now.toLocaleTimeString();
+          omClock.textContent = now.toLocaleTimeString();
+        }
+      };
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      // Emergency Hotlines with Call + Copy
+      const HOTLINES = [
+        ['999', '999', 'পুলিশ, ফায়ার ও অ্যাম্বুলেন্স', 'c-red'],
+        ['333', '333', 'সরকারি তথ্য ও সেবা', 'c-blue'],
+        ['16263', '16263', 'স্বাস্থ্য বাতায়ন (ডাক্তার)', 'c-teal'],
+        ['109', '109', 'নারী ও শিশু সহায়তা', 'c-pink'],
+        ['9999', '9999', 'ওমান জরুরি সেবা (Oman)', 'c-red'],
+        ['+96824698336', '+968 2469 8336', 'বাংলাদেশ দূতাবাস, মাস্কাট (১)', 'c-amber'],
+        ['+96824698098', '+968 2469 8098', 'বাংলাদেশ দূতাবাস, মাস্কাট (২)', 'c-teal'],
+      ];
+      const hGrid = document.getElementById('hotlineGrid');
+      HOTLINES.forEach(([tel, display, lbl, cls]) => {
+        const wrap = el('div', `call-wrap ${cls}`);
+        const a = el('a', 'call-card');
+        a.href = `tel:${tel}`;
+        a.append(el('span', 'call-num', display), el('span', 'call-lbl', lbl));
+        const cp = el('button', 'call-copy', '📋 নম্বর কপি করুন');
+        cp.type = 'button';
+        cp.onclick = async () => {
+          try { await navigator.clipboard.writeText(display); showToast(`${display} কপি হয়েছে ✓`); }
+          catch { showToast(display); }
+        };
+        wrap.append(a, cp);
+        hGrid.appendChild(wrap);
+      });
+
+      // Multi-tone Web Audio Alarm Melody
+      let audioCtx = null;
+      const playAlarmMelody = () => {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx || audioCtx.state === 'closed') audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+          const now = audioCtx.currentTime;
+          const notes = [
+            [783.99, 0.0, 0.16],
+            [987.77, 0.18, 0.16],
+            [1174.66, 0.36, 0.2],
+            [1567.98, 0.58, 0.36],
+            [1174.66, 1.0, 0.16],
+            [1567.98, 1.2, 0.42],
+          ];
+          notes.forEach(([freq, offset, dur]) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + offset);
+            gain.gain.setValueAtTime(0.001, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.28, now + offset + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + dur + 0.02);
+          });
+        } catch {}
+      };
+
+      const alarmBanner = document.getElementById('alarmBanner');
+      const alarmTitle = document.getElementById('alarmTitle');
+      const alarmBody = document.getElementById('alarmBody');
+      let lastAlarmItem = null;
+      let alarmRepeatId = null;
+
+      const triggerAlarm = async (title, body, item = null) => {
+        lastAlarmItem = item;
+        alarmTitle.textContent = `⏰ ${title}`;
+        alarmBody.textContent = body;
+        alarmBanner.classList.add('show');
+        playAlarmMelody();
+        clearInterval(alarmRepeatId);
+        alarmRepeatId = setInterval(playAlarmMelody, 3200);
+        try { navigator.vibrate?.([350, 140, 350, 140, 350]); } catch {}
+
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try {
+            const reg = await navigator.serviceWorker?.getRegistration?.();
+            if (reg && reg.showNotification) {
+              await reg.showNotification(title, {
+                body,
+                icon: './pwa-192x192.png',
+                badge: './pwa-192x192.png',
+                vibrate: [350, 140, 350],
+                renotify: true,
+                tag: `tools-alarm-${Date.now()}`,
+              });
+            } else {
+              new Notification(title, { body, icon: './pwa-192x192.png' });
+            }
+          } catch {}
+        }
+      };
+
+      const stopAlarm = () => {
+        clearInterval(alarmRepeatId);
+        alarmRepeatId = null;
+        alarmBanner.classList.remove('show');
+      };
+      document.getElementById('alarmStopBtn').onclick = stopAlarm;
+      document.getElementById('alarmSnoozeBtn').onclick = () => {
+        stopAlarm();
+        if (lastAlarmItem) {
+          setTimeout(() => triggerAlarm(lastAlarmItem.title, 'স্নুজ রিমাইন্ডার — এখনই দেখে নিন!', lastAlarmItem), 10 * 60 * 1000);
+          showToast('১০ মিনিট পর আবার অ্যালার্ম বাজবে ✓');
+        }
+      };
+
+      // Notification permission UI
+      const permBtn = document.getElementById('permBtn');
+      const permStatus = document.getElementById('permStatus');
+      const refreshPermUi = () => {
+        if (!('Notification' in window)) {
+          permStatus.textContent = 'এই ব্রাউজারে পপআপ নোটিফিকেশন সাপোর্ট করে না — অ্যাপের ভেতরের অ্যালার্ম চালু থাকবে।';
+          permBtn.style.display = 'none';
+          return;
+        }
+        if (Notification.permission === 'granted') {
+          permStatus.textContent = '✅ মোবাইল ও ব্রাউজার নোটিফিকেশন চালু আছে।';
+          permBtn.textContent = '✓ চালু আছে';
+        } else if (Notification.permission === 'denied') {
+          permStatus.textContent = '⚠️ ব্রাউজার সেটিংস থেকে নোটিফিকেশন অনুমতি বন্ধ করা আছে।';
+        } else {
+          permStatus.textContent = 'রিমাইন্ডারের সময় শব্দ ও নোটিফিকেশন পেতে চালু করুন।';
+        }
+      };
+      refreshPermUi();
+      permBtn.onclick = async () => {
+        playAlarmMelody();
+        if ('Notification' in window && Notification.permission !== 'granted') {
+          await Notification.requestPermission().catch(() => {});
+        }
+        refreshPermUi();
+      };
+      document.getElementById('testAlarmBtn').onclick = () => {
+        triggerAlarm('এখানেই সব — টেস্ট অ্যালার্ম', 'আপনার নোটিফিকেশন ও অ্যালার্ম সাউন্ড ১০০% কাজ করছে! ✓', null);
+      };
+
+      // OMR -> BDT Converter
+      const calcOmr = () => {
+        const amt = parseFloat(document.getElementById('omrAmt').value) || 0;
+        const rate = parseFloat(document.getElementById('omrRate').value) || 0;
+        document.getElementById('omrOut').textContent = `${amt.toFixed(2)} ওমানি রিয়াল ≈ ${(amt * rate).toLocaleString('bn-BD', { maximumFractionDigits: 2 })} টাকা`;
+      };
+      document.getElementById('omrAmt').addEventListener('input', calcOmr);
+      document.getElementById('omrRate').addEventListener('input', calcOmr);
+      calcOmr();
+
+      // Age Calculator
+      document.getElementById('calcAgeBtn').onclick = () => {
+        const v = document.getElementById('birthDate').value;
+        const out = document.getElementById('ageOut');
+        if (!v) return;
+        const dob = new Date(v);
+        const now = new Date();
+        let y = now.getFullYear() - dob.getFullYear();
+        let m = now.getMonth() - dob.getMonth();
+        let d = now.getDate() - dob.getDate();
+        if (d < 0) { m -= 1; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+        if (m < 0) { y -= 1; m += 12; }
+        out.style.display = 'block';
+        out.textContent = `আপনার বয়স: ${y} বছর, ${m} মাস, ${d} দিন`;
+      };
+
+      // Expense Splitter
+      document.getElementById('splitBtn').onclick = () => {
+        const tot = parseFloat(document.getElementById('splitTotal').value) || 0;
+        const ppl = Math.max(1, parseInt(document.getElementById('splitPeople').value, 10) || 1);
+        const out = document.getElementById('splitOut');
+        out.style.display = 'block';
+        out.textContent = `প্রত্যেকের ভাগে পড়বে: ${(tot / ppl).toFixed(2)} টাকা`;
+      };
+
+      // SOS WhatsApp with GPS
+      document.getElementById('sosBtn').onclick = () => {
+        const rawPhone = (document.getElementById('sosPhone').value || '').replace(/[^\d]/g, '');
+        const msg = document.getElementById('sosMsg').value.trim() || 'জরুরি সাহায্য প্রয়োজন!';
+        const out = document.getElementById('sosOut');
+        const openWa = (text) => {
+          const base = rawPhone ? `https://wa.me/${rawPhone}` : 'https://wa.me/';
+          window.location.href = `${base}?text=${encodeURIComponent(text)}`;
+        };
+        if (!navigator.geolocation) return openWa(msg);
+        out.textContent = 'লোকেশন নেওয়া হচ্ছে...';
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const locUrl = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
+            out.textContent = 'লোকেশন যুক্ত হয়েছে ✓';
+            openWa(`${msg}\nআমার লোকেশন: ${locUrl}`);
+          },
+          () => { out.textContent = 'লোকেশন পাওয়া যায়নি, শুধু বার্তা পাঠানো হচ্ছে।'; openWa(msg); },
+          { timeout: 6000 }
+        );
+      };
+
+      // Reminders CRUD + Live 15s Alarm Checker
+      const typeLabel = { daily: 'দৈনিক (ওষুধ)', monthly: 'মাসিক (বিল)', once: 'একবার (রিচার্জ/মেয়াদ)' };
+      const renderRems = () => {
+        const box = document.getElementById('remList');
+        box.textContent = '';
+        const list = loadJson(REM_KEY);
+        if (!list.length) { box.appendChild(el('div', 'muted', 'কোনো রিমাইন্ডার এখনো যোগ করা হয়নি।')); return; }
+        list.forEach((r, idx) => {
+          const item = el('div', 'item');
+          const info = el('div');
+          info.appendChild(el('strong', '', `${r.title} (${typeLabel[r.type] || r.type})`));
+          info.appendChild(el('div', 'muted', `${r.date || 'প্রতিদিন'} · ${r.time || '09:00'}${r.active === false ? ' (বন্ধ)' : ' (চালু ✓)'}`));
+          const acts = el('div', 'top-btns');
+          const tog = el('button', 'btn btn-soft', r.active === false ? 'চালু' : 'বিরতি');
+          tog.type = 'button';
+          tog.onclick = () => {
+            list[idx].active = r.active === false;
+            saveJson(REM_KEY, list);
+            renderRems();
+          };
+          const del = el('button', 'btn btn-red', 'মুছুন');
+          del.type = 'button';
+          del.onclick = () => {
+            list.splice(idx, 1);
+            saveJson(REM_KEY, list);
+            renderRems();
+          };
+          acts.append(tog, del);
+          item.append(info, acts);
+          box.appendChild(item);
+        });
+      };
+
+      document.getElementById('addRemBtn').onclick = () => {
+        const title = document.getElementById('remTitle').value.trim();
+        if (!title) return showToast('রিমাইন্ডারের নাম লিখুন');
+        const list = loadJson(REM_KEY);
+        list.unshift({
+          id: `r_${Date.now()}`,
+          type: document.getElementById('remType').value,
+          title,
+          date: document.getElementById('remDate').value,
+          time: document.getElementById('remTime').value || '09:00',
+          active: true,
+        });
+        saveJson(REM_KEY, list);
+        document.getElementById('remTitle').value = '';
+        renderRems();
+        showToast('অ্যালার্মসহ রিমাইন্ডার সেভ হয়েছে ✓');
+      };
+      renderRems();
+
+      const checkDueAlarms = () => {
+        const now = new Date();
+        const yyyyMmDd = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const fired = loadJson(FIRED_KEY, {});
+        const list = loadJson(REM_KEY);
+        for (const r of list) {
+          if (r.active === false) continue;
+          if ((r.time || '09:00') !== hhmm) continue;
+          let dueToday = false;
+          if (r.type === 'daily') dueToday = true;
+          else if (r.type === 'monthly') {
+            const targetDay = r.date ? Number(r.date.split('-')[2]) : 1;
+            dueToday = now.getDate() === targetDay;
+          } else {
+            dueToday = !r.date || r.date === yyyyMmDd;
+          }
+          if (!dueToday) continue;
+          const fireKey = `${r.id || r.title}_${yyyyMmDd}_${hhmm}`;
+          if (fired[fireKey]) continue;
+          fired[fireKey] = true;
+          saveJson(FIRED_KEY, fired);
+          triggerAlarm(typeLabel[r.type] || 'রিমাইন্ডার', r.title, r);
+          break;
+        }
+      };
+      setInterval(checkDueAlarms, 15000);
+      checkDueAlarms();
+
+      // Blood Donors CRUD (strictly local)
+      const renderDonors = () => {
+        const box = document.getElementById('donorList');
+        box.textContent = '';
+        const list = loadJson(DONOR_KEY);
+        if (!list.length) { box.appendChild(el('div', 'muted', 'এখনো কোনো রক্তদাতা যোগ করা হয়নি।')); return; }
+        list.forEach((d, idx) => {
+          const item = el('div', 'item');
+          const info = el('div');
+          info.appendChild(el('strong', '', `🩸 ${d.group} — ${d.name}`));
+          info.appendChild(el('div', 'muted', `${d.area || 'এলাকা নেই'} · ${d.phone}`));
+          const actions = el('div', 'top-btns');
+          const cleanTel = String(d.phone || '').replace(/[^\d+]/g, '');
+          if (cleanTel) { const call = el('a', 'btn btn-green', 'কল'); call.href = `tel:${cleanTel}`; actions.appendChild(call); }
+          const del = el('button', 'btn btn-soft', 'মুছুন');
+          del.type = 'button';
+          del.onclick = () => { list.splice(idx, 1); saveJson(DONOR_KEY, list); renderDonors(); };
+          actions.appendChild(del);
+          item.append(info, actions);
+          box.appendChild(item);
+        });
+      };
+      document.getElementById('addDonorBtn').onclick = () => {
+        const name = document.getElementById('bdName').value.trim();
+        const phone = document.getElementById('bdPhone').value.trim();
+        if (!name || !phone) return showToast('নাম ও মোবাইল নম্বর দিন');
+        const list = loadJson(DONOR_KEY);
+        list.unshift({ name, group: document.getElementById('bdGroup').value, phone, area: document.getElementById('bdArea').value.trim() });
+        saveJson(DONOR_KEY, list);
+        document.getElementById('bdName').value = '';
+        document.getElementById('bdPhone').value = '';
+        document.getElementById('bdArea').value = '';
+        renderDonors();
+        showToast('রক্তদাতা যোগ হয়েছে ✓');
+      };
+      renderDonors();
+
+      // Fetch live Admin Notices from Firestore toolNotices (read-only REST, safe textContent)
+      const noticesBox = document.getElementById('noticesBox');
+      fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/${DB_ID}/documents/toolNotices?pageSize=20`)
+        .then((r) => r.json())
+        .then((data) => {
+          noticesBox.textContent = '';
+          const docs = Array.isArray(data.documents) ? data.documents : [];
+          const active = docs.filter((doc) => !(doc.fields?.active?.booleanValue === false));
+          if (!active.length) {
+            noticesBox.appendChild(el('div', 'muted', 'এই মুহূর্তে কোনো নতুন ঘোষণা নেই।'));
+            return;
+          }
+          active.forEach((doc) => {
+            const f = doc.fields || {};
+            const title = f.title?.stringValue || 'ঘোষণা';
+            const body = f.body?.stringValue || '';
+            const phone = (f.phone?.stringValue || '').replace(/[^\d+]/g, '');
+            const card = el('div', 'notice');
+            card.appendChild(el('strong', '', title));
+            if (body) card.appendChild(el('div', 'muted', body));
+            if (phone) {
+              const a = el('a', 'btn btn-green', `📞 ${phone}`);
+              a.style.marginTop = '6px';
+              a.href = `tel:${phone}`;
+              card.appendChild(a);
+            }
+            noticesBox.appendChild(card);
+          });
+        })
+        .catch(() => {
+          noticesBox.textContent = '';
+          noticesBox.appendChild(el('div', 'muted', 'অফলাইন অবস্থায় ঘোষণা লোড করা যায়নি।'));
+        });
+    })();
+  </script>
+</body>
+</html>
