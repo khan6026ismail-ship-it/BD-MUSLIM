@@ -5,44 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>আমার অ্যাকাউন্ট ও ডেটা মুছুন — এখানেই সব</title>
   <meta name="theme-color" content="#059669" />
-  <link rel="icon" href="./favicon-64x64.png?v=73" />
+  <link rel="icon" href="./favicon-64x64.png?v=75" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=75" />
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, 'Hind Siliguri', sans-serif; background: #f1f5f4; color: #0f172a; line-height: 1.6; font-size: 14px; }
-    .wrap { max-width: 560px; margin: 0 auto; padding: 16px 14px 48px; }
-    header { background: linear-gradient(135deg, #059669, #0f766e); color: #fff; border-radius: 18px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .btn { border: 0; border-radius: 12px; padding: 10px 15px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Hind Siliguri', sans-serif; background: linear-gradient(160deg, #ecfdf5 0%, #f8fafc 45%, #f0fdfa 100%); color: #0f172a; line-height: 1.6; font-size: 14px; min-height: 100vh; }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 18px 14px 48px; }
+    header { background: linear-gradient(135deg, #059669, #0f766e); color: #fff; border-radius: 22px; padding: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 14px 30px -12px rgba(5,150,105,.55); }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand img { width: 44px; height: 44px; border-radius: 12px; background: #fff; object-fit: contain; padding: 2px; }
+    .btn { border: 0; border-radius: 12px; padding: 10px 15px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: inherit; font-size: .92rem; }
     .btn-white { background: #fff; color: #065f46; }
     .btn-green { background: #059669; color: #fff; }
     .btn-red { background: #dc2626; color: #fff; }
     .btn-soft { background: #e2e8f0; color: #0f172a; }
-    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 18px; margin-top: 14px; }
-    .msg { padding: 10px 12px; border-radius: 11px; font-weight: 700; margin-top: 10px; display: none; }
+    .card { background: #fff; border: 1px solid #d1fae5; border-radius: 20px; padding: 18px; margin-top: 15px; box-shadow: 0 10px 28px -18px rgba(15,23,42,.22); }
+    .id-card { background: linear-gradient(135deg, #059669, #0f766e); color: #fff; border-radius: 16px; padding: 16px; display: flex; align-items: center; gap: 14px; }
+    .avatar { width: 54px; height: 54px; border-radius: 15px; background: rgba(255,255,255,.22); border: 2px solid rgba(255,255,255,.65); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 900; flex-shrink: 0; overflow: hidden; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .badge { display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,.22); border-radius: 8px; padding: 2px 8px; font-size: .78rem; font-weight: 800; margin-top: 4px; }
+    .msg { padding: 10px 13px; border-radius: 12px; font-weight: 700; margin-top: 12px; display: none; font-size: .88rem; }
     .msg.ok { display: block; background: #ecfdf5; border: 1px solid #34d399; color: #065f46; }
     .msg.err { display: block; background: #fef2f2; border: 1px solid #f87171; color: #991b1b; }
+    input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: .95rem; font-family: inherit; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1 style="margin:0;font-size:1.3rem;">👤 আমার অ্যাকাউন্ট</h1>
+      <div class="brand">
+        <img src="./logo-dome.png?v=75" alt="Ekhanei Sob" />
+        <div>
+          <h1 style="margin:0;font-size:1.22rem;line-height:1.2;">আমার অ্যাকাউন্ট</h1>
+          <div style="font-size:.78rem;opacity:.92;">এখানেই সব · নিরাপদ প্রোফাইল</div>
+        </div>
+      </div>
       <a class="btn btn-white" href="./index.html">← হোম</a>
     </header>
 
     <section class="card">
       <div id="profileBox">লোড হচ্ছে...</div>
+      <div id="editBox" style="display:none;margin-top:12px;gap:8px;flex-wrap:wrap;align-items:center;">
+        <input id="nameEdit" type="text" minlength="2" maxlength="80" placeholder="নতুন নাম লিখুন" style="flex:1;min-width:170px;" />
+        <button class="btn btn-green" id="saveNameBtn" type="button">নাম সেভ</button>
+      </div>
       <div id="actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;"></div>
       <div id="msgBox" class="msg"></div>
     </section>
 
     <section class="card" style="border-color:#fca5a5;">
-      <h2 style="margin:0 0 8px;color:#991b1b;font-size:1.05rem;">⚠️ অ্যাকাউন্ট ও অনলাইন ডেটা স্থায়ীভাবে মুছুন</h2>
-      <p style="margin:0 0 10px;font-size:.9rem;color:#475569;">এই বাটনে চাপ দিলে আপনার অনলাইন প্রোফাইল (<code>accounts</code>, <code>customers</code>, <code>users</code>) এবং Firebase অ্যাকাউন্ট স্থায়ীভাবে মুছে যাবে।</p>
-      <button class="btn btn-red" id="delBtn" type="button" style="display:none;">🗑️ আমার অ্যাকাউন্ট ও সব ডেটা মুছুন</button>
+      <h2 style="margin:0 0 8px;color:#991b1b;font-size:1.03rem;">অ্যাকাউন্ট ও অনলাইন ডেটা স্থায়ীভাবে মুছুন</h2>
+      <p style="margin:0 0 12px;font-size:.88rem;color:#475569;">এই বাটনে চাপ দিলে আপনার অনলাইন প্রোফাইল (<code>accounts</code>, <code>customers</code>, <code>users</code>) এবং Firebase অ্যাকাউন্ট স্থায়ীভাবে মুছে যাবে।</p>
+      <button class="btn btn-red" id="delBtn" type="button" style="display:none;">আমার অ্যাকাউন্ট ও সব ডেটা মুছুন</button>
       <div id="confirmBox" style="display:none;margin-top:10px;background:#fef2f2;border:1px solid #fca5a5;padding:12px;border-radius:12px;">
-        <div style="font-weight:800;margin-bottom:8px;">আপনি কি নিশ্চিতভাবে অ্যাকাউন্ট মুছে ফেলতে চান? এটি ফেরানো যাবে না।</div>
+        <div style="font-weight:800;margin-bottom:8px;color:#7f1d1d;">আপনি কি নিশ্চিতভাবে অ্যাকাউন্ট মুছে ফেলতে চান? এটি ফেরানো যাবে না।</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-red" id="yesDelBtn" type="button">হ্যাঁ, মুছে ফেলুন</button>
+          <button class="btn btn-red" id="yesDelBtn" type="button">হ্যাঁ, স্থায়ীভাবে মুছুন</button>
           <button class="btn btn-soft" id="noDelBtn" type="button">বাতিল</button>
         </div>
       </div>
@@ -51,8 +69,16 @@
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-    import { getAuth, onAuthStateChanged, signOut, deleteUser } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-    import { getFirestore, doc, getDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      onAuthStateChanged,
+      reauthenticateWithPopup,
+      signOut,
+      updateProfile,
+      deleteUser,
+    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import { getFirestore, doc, getDoc, setDoc, deleteDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
     const app = initializeApp({
       projectId: 'gen-lang-client-0852305872',
@@ -64,8 +90,11 @@
     });
     const auth = getAuth(app);
     const db = getFirestore(app, 'ai-studio-android-islambd-0dead743-f72a-43f2-aef4-ab7977e171e2');
+    const googleProvider = new GoogleAuthProvider();
 
     const profileBox = document.getElementById('profileBox');
+    const editBox = document.getElementById('editBox');
+    const nameEdit = document.getElementById('nameEdit');
     const actions = document.getElementById('actions');
     const delBtn = document.getElementById('delBtn');
     const confirmBox = document.getElementById('confirmBox');
@@ -80,11 +109,12 @@
       profileBox.textContent = '';
       actions.textContent = '';
       confirmBox.style.display = 'none';
+      editBox.style.display = 'none';
 
       if (!user) {
         delBtn.style.display = 'none';
-        profileBox.appendChild(el('div', '', 'আপনি এখনো অনলাইনে লগইন করেননি।'));
-        const a = el('a', 'btn btn-green', 'সাইনআপ / লগইন পেজে যান');
+        profileBox.appendChild(el('div', '', 'আপনি এখনো লগ ইন করেননি। চাইলে অ্যাকাউন্ট ছাড়াই সব সুবিধা বিনামূল্যে ব্যবহার করতে পারবেন।'));
+        const a = el('a', 'btn btn-green', 'Google / জিমেইল দিয়ে প্রবেশ করুন →');
         a.href = './signup.html';
         actions.appendChild(a);
         return;
@@ -92,7 +122,6 @@
 
       delBtn.style.display = 'inline-flex';
       let name = user.displayName || 'সদস্য';
-      let phone = user.phoneNumber || '';
       let email = user.email && !user.email.endsWith('@phone.ekhanei.local') ? user.email : '';
 
       try {
@@ -100,45 +129,111 @@
         if (snap.exists()) {
           const d = snap.data();
           if (d.name) name = d.name;
-          if (d.phone) phone = d.phone;
-          if (d.email) email = d.email;
+          if (d.email && !String(d.email).endsWith('@phone.ekhanei.local')) email = d.email;
         }
       } catch {}
 
-      profileBox.appendChild(el('strong', '', `নাম: ${name}`));
-      if (phone) profileBox.appendChild(el('div', '', `মোবাইল: ${phone}`));
-      if (email) profileBox.appendChild(el('div', '', `জিমেইল: ${email}`));
-      profileBox.appendChild(el('div', '', `ইউজার আইডি: ${user.uid}`));
+      const card = el('div', 'id-card');
+      const av = el('div', 'avatar');
+      if (user.photoURL) {
+        const img = document.createElement('img');
+        img.src = user.photoURL;
+        img.alt = name;
+        av.appendChild(img);
+      } else {
+        av.textContent = (name || 'U').charAt(0).toUpperCase();
+      }
+      const info = el('div');
+      info.style.minWidth = '0';
+      const title = el('div', '', name);
+      title.style.fontWeight = '900';
+      title.style.fontSize = '1.15rem';
+      info.appendChild(title);
+      if (email) {
+        const em = el('div', '', email);
+        em.style.fontSize = '.86rem';
+        em.style.opacity = '.92';
+        info.appendChild(em);
+      }
+      const verified = user.emailVerified || user.providerData.some((p) => p.providerId === 'google.com');
+      info.appendChild(el('span', 'badge', verified ? '✓ যাচাইকৃত অ্যাকাউন্ট' : 'সক্রিয় প্রোফাইল'));
+      card.appendChild(av);
+      card.appendChild(info);
+      profileBox.appendChild(card);
+
+      nameEdit.value = name;
+
+      const editBtn = el('button', 'btn btn-green', 'নাম পরিবর্তন');
+      editBtn.onclick = () => { editBox.style.display = editBox.style.display === 'flex' ? 'none' : 'flex'; };
+      actions.appendChild(editBtn);
 
       const outBtn = el('button', 'btn btn-soft', 'লগ আউট');
       outBtn.onclick = async () => {
         await signOut(auth);
-        showMsg('সফলভাবে লগ আউট হয়েছে।');
+        try { localStorage.removeItem('ids_customer_profile_v1'); } catch {}
+        showMsg('সফলভাবে লগ আউট হয়েছে।');
       };
       actions.appendChild(outBtn);
     });
 
+    document.getElementById('saveNameBtn').onclick = async () => {
+      if (!currentUser) return;
+      const newName = nameEdit.value.trim().slice(0, 80);
+      if (newName.length < 2) return showMsg('কমপক্ষে ২ অক্ষরের নাম লিখুন।', false);
+      try {
+        await updateProfile(currentUser, { displayName: newName });
+        await setDoc(doc(db, 'accounts', currentUser.uid), { name: newName, updatedAt: serverTimestamp() }, { merge: true }).catch(() => {});
+        try {
+          const prev = JSON.parse(localStorage.getItem('ids_customer_profile_v1') || '{}');
+          localStorage.setItem('ids_customer_profile_v1', JSON.stringify({ ...prev, customerName: newName }));
+        } catch {}
+        editBox.style.display = 'none';
+        showMsg('আপনার নাম আপডেট হয়েছে ✓ পেজটি রিফ্রেশ হচ্ছে...');
+        setTimeout(() => window.location.reload(), 700);
+      } catch (err) {
+        showMsg(`নাম আপডেট করা যায়নি: ${err?.message || ''}`, false);
+      }
+    };
+
     delBtn.onclick = () => { confirmBox.style.display = 'block'; };
     document.getElementById('noDelBtn').onclick = () => { confirmBox.style.display = 'none'; };
 
-    document.getElementById('yesDelBtn').onclick = async () => {
+    const performDelete = async (withReauth = false) => {
       if (!currentUser) return;
       const uid = currentUser.uid;
+      if (withReauth) {
+        await reauthenticateWithPopup(currentUser, googleProvider);
+      }
+      await Promise.allSettled([
+        deleteDoc(doc(db, 'accounts', uid)),
+        deleteDoc(doc(db, 'customers', uid)),
+        deleteDoc(doc(db, 'users', uid)),
+      ]);
+      await deleteUser(currentUser);
+      try { localStorage.removeItem('ids_customer_profile_v1'); } catch {}
+      confirmBox.style.display = 'none';
+      showMsg('আপনার অ্যাকাউন্ট ও অনলাইন ডেটা স্থায়ীভাবে মুছে ফেলা হয়েছে ✓');
+    };
+
+    document.getElementById('yesDelBtn').onclick = async () => {
+      if (!currentUser) return;
       try {
-        await Promise.allSettled([
-          deleteDoc(doc(db, 'accounts', uid)),
-          deleteDoc(doc(db, 'customers', uid)),
-          deleteDoc(doc(db, 'users', uid)),
-        ]);
-        await deleteUser(currentUser);
-        try { localStorage.removeItem('ids_customer_profile_v1'); } catch {}
-        confirmBox.style.display = 'none';
-        showMsg('আপনার অ্যাকাউন্ট ও অনলাইন ডেটা স্থায়ীভাবে মুছে ফেলা হয়েছে ✓');
+        await performDelete(false);
       } catch (err) {
         if (err?.code === 'auth/requires-recent-login') {
-          showMsg('নিরাপত্তার কারণে অনুগ্রহ করে আবার লগইন করে তারপর মুছে ফেলুন।', false);
+          const isGoogle = currentUser.providerData.some((p) => p.providerId === 'google.com');
+          if (isGoogle) {
+            try {
+              await performDelete(true);
+              return;
+            } catch (reErr) {
+              showMsg(`পুনরায় যাচাই ব্যর্থ: ${reErr?.message || ''}`, false);
+              return;
+            }
+          }
+          showMsg('নিরাপত্তার কারণে অনুগ্রহ করে লগ আউট করে আবার লগ ইন করুন, তারপর মুছে ফেলুন।', false);
         } else {
-          showMsg(`মুছে ফেলা যায়নি: ${err?.message || ''}`, false);
+          showMsg(`মুছে ফেলা যায়নি: ${err?.message || ''}`, false);
         }
       }
     };
