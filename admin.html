@@ -1,12 +1,145 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:sans-serif;max-width:560px;margin:auto;padding:16px;line-height:1.6}input,textarea,button{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #bbc}button{background:#0b5d2a;color:#fff}</style>
-<title>ঘোষণা নিয়ন্ত্রণ</title></head><body><a href="./tools.html">← দরকারি সেবা</a><h2>অ্যাডমিন: ঘোষণা ও নম্বর</h2><button id="g">অ্যাডমিন লগইন</button><p id="s"></p>
-<form id="f"><input id="t" required maxlength="100" placeholder="শিরোনাম"><textarea id="b" maxlength="600" placeholder="বিস্তারিত"></textarea><input id="n" maxlength="20" placeholder="ফোন নম্বর (ঐচ্ছিক)"><button>প্রকাশ করুন</button></form><div id="list"></div>
-<script type="module">
-const $=i=>document.getElementById(i),say=t=>$('s').textContent=t;
-try{const {auth,db,A,F}=await import('./fb.js'),col=F.collection(db,'toolNotices');
-const load=async()=>{const r=await F.getDocs(col);$('list').textContent='';r.forEach(d=>{const b=document.createElement('button');b.textContent='✖ মুছুন: '+d.data().title;b.onclick=()=>confirm('মুছবেন?')&&F.deleteDoc(d.ref).then(load).catch(e=>say(e.code));$('list').append(b)})};
-$('g').onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(e=>say(e.code));
-A.onAuthStateChanged(auth,u=>{say(u?u.email:'লগইন করুন');load().catch(e=>say(e.code))});
-$('f').onsubmit=e=>{e.preventDefault();F.addDoc(col,{title:$('t').value,body:$('b').value,phone:$('n').value,createdAt:F.serverTimestamp()}).then(()=>{e.target.reset();say('প্রকাশ হয়েছে');load()}).catch(x=>say('হয়নি: '+x.code))};
-}catch(e){say('ইন্টারনেট সংযোগ পাওয়া যায়নি।')}
-</script></body></html>
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>এডমিন ঘোষণা প্যানেল — এখানেই সব</title>
+  <meta name="theme-color" content="#059669" />
+  <link rel="icon" href="./favicon-64x64.png" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Hind Siliguri', sans-serif; background: #f1f5f4; color: #0f172a; line-height: 1.55; font-size: 14px; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 16px 14px 48px; }
+    header { background: linear-gradient(135deg, #065f46, #0f172a); color: #fff; border-radius: 18px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn { border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-white { background: #fff; color: #065f46; }
+    .btn-green { background: #059669; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 18px; margin-top: 14px; }
+    input, textarea { width: 100%; margin: 6px 0 12px; padding: 10px 12px; border-radius: 11px; border: 1.5px solid #cbd5e1; font-size: .95rem; font-family: inherit; }
+    .item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-top: 10px; display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+    .msg { padding: 10px; border-radius: 10px; margin-top: 10px; font-weight: 700; display: none; }
+    .msg.ok { display: block; background: #ecfdf5; color: #065f46; }
+    .msg.err { display: block; background: #fef2f2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1 style="margin:0;font-size:1.25rem;">⚙️ এডমিন নোটিশ ও নম্বর প্যানেল</h1>
+      <div style="display:flex;gap:8px;">
+        <a class="btn btn-white" href="./tools.html">🧰 tools.html</a>
+        <a class="btn btn-white" href="./index.html">← হোম</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <div id="authState">লোড হচ্ছে...</div>
+      <div id="authBtns" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;"></div>
+      <div id="msgBox" class="msg"></div>
+    </section>
+
+    <section class="card" id="editorCard" style="display:none;">
+      <h2 style="margin:0 0 10px;color:#065f46;">📢 নতুন ঘোষণা বা জরুরি নম্বর প্রকাশ করুন</h2>
+      <form id="noticeForm">
+        <label>শিরোনাম *<input id="nTitle" type="text" required maxlength="150" placeholder="যেমন: জরুরি আবহাওয়া সতর্কতা" /></label>
+        <label>বিস্তারিত বার্তা *<textarea id="nBody" rows="3" required maxlength="1000" placeholder="সংক্ষিপ্ত বার্তা লিখুন"></textarea></label>
+        <label>জরুরি ফোন নম্বর (ঐচ্ছিক)<input id="nPhone" type="tel" maxlength="25" placeholder="যেমন: +96824698336 বা 999" /></label>
+        <button class="btn btn-green" type="submit">প্রকাশ করুন ✓</button>
+      </form>
+
+      <h3 style="margin:18px 0 8px;">প্রকাশিত ঘোষণা তালিকা</h3>
+      <div id="noticeList"></div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+    const app = initializeApp({
+      projectId: 'gen-lang-client-0852305872',
+      appId: '1:777912330776:web:9b482d6de3fc27ddcd716d',
+      apiKey: 'AIzaSyB0Bng1Q-RNvJ9BRnluVZvO6jQS9QUo0CA',
+      authDomain: 'gen-lang-client-0852305872.firebaseapp.com',
+      storageBucket: 'gen-lang-client-0852305872.firebasestorage.app',
+      messagingSenderId: '777912330776',
+    });
+    const auth = getAuth(app);
+    const db = getFirestore(app, 'ai-studio-android-islambd-0dead743-f72a-43f2-aef4-ab7977e171e2');
+    const ADMIN_EMAIL = 'khan6026ismail@gmail.com';
+
+    const authState = document.getElementById('authState');
+    const authBtns = document.getElementById('authBtns');
+    const editorCard = document.getElementById('editorCard');
+    const noticeList = document.getElementById('noticeList');
+    const msgBox = document.getElementById('msgBox');
+    const el = (t, c, txt) => { const n = document.createElement(t); if (c) n.className = c; if (txt !== undefined) n.textContent = txt; return n; };
+    const showMsg = (txt, ok = true) => { msgBox.textContent = txt; msgBox.className = `msg ${ok ? 'ok' : 'err'}`; };
+
+    async function loadNotices() {
+      noticeList.textContent = '';
+      try {
+        const snap = await getDocs(collection(db, 'toolNotices'));
+        if (snap.empty) { noticeList.appendChild(el('div', '', 'এখনো কোনো ঘোষণা নেই।')); return; }
+        snap.forEach((d) => {
+          const data = d.data();
+          const item = el('div', 'item');
+          const info = el('div');
+          info.appendChild(el('strong', '', data.title || 'ঘোষণা'));
+          if (data.body) info.appendChild(el('div', '', data.body));
+          if (data.phone) info.appendChild(el('div', '', `📞 ${data.phone}`));
+          const del = el('button', 'btn btn-red', 'মুছুন');
+          del.onclick = async () => {
+            await deleteDoc(doc(db, 'toolNotices', d.id));
+            showMsg('ঘোষণা মুছে ফেলা হয়েছে।');
+            loadNotices();
+          };
+          item.append(info, del);
+          noticeList.appendChild(item);
+        });
+      } catch (err) {
+        noticeList.appendChild(el('div', '', `লোড করা যায়নি: ${err?.message || ''}`));
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      authBtns.textContent = '';
+      if (!user) {
+        editorCard.style.display = 'none';
+        authState.textContent = 'এডমিন হিসেবে Google দিয়ে সাইন ইন করুন।';
+        const btn = el('button', 'btn btn-green', 'Google দিয়ে এডমিন লগইন');
+        btn.onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch((e) => showMsg(e.message, false));
+        authBtns.appendChild(btn);
+        return;
+      }
+      const isAdmin = user.emailVerified && user.email === ADMIN_EMAIL;
+      authState.textContent = `সাইন ইন: ${user.email} (${isAdmin ? 'এডমিন ✓' : 'অনুমোদিত নয়'})`;
+      const out = el('button', 'btn btn-red', 'লগ আউট');
+      out.onclick = () => signOut(auth);
+      authBtns.appendChild(out);
+      editorCard.style.display = isAdmin ? 'block' : 'none';
+      if (isAdmin) loadNotices();
+    });
+
+    document.getElementById('noticeForm').onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await addDoc(collection(db, 'toolNotices'), {
+          title: document.getElementById('nTitle').value.trim().slice(0, 150),
+          body: document.getElementById('nBody').value.trim().slice(0, 1000),
+          phone: document.getElementById('nPhone').value.trim().slice(0, 25),
+          active: true,
+          updatedAt: serverTimestamp(),
+        });
+        document.getElementById('noticeForm').reset();
+        showMsg('ঘোষণা প্রকাশিত হয়েছে ✓');
+        loadNotices();
+      } catch (err) {
+        showMsg(`প্রকাশ করা যায়নি: ${err?.message || ''}`, false);
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,17 +1,231 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:sans-serif;max-width:560px;margin:auto;padding:12px;line-height:1.6;background:#f2f7f3}section,details{background:#fff;border-radius:12px;padding:12px;margin:10px 0}summary,h3{font-weight:700;margin:0}input,button,select,a.b{font:inherit;box-sizing:border-box;width:100%;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #bbc}button,a.b{background:#0b5d2a;color:#fff;display:block;text-align:center;text-decoration:none}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}canvas{width:100%;border:2px dashed #0b5d2a;touch-action:none;background:#fff}</style>
-<title>পরিবারের যত্ন</title></head><body><a href="./tools.html">← ফিরে যান</a><h2>👨‍👩‍👧 পরিবারের যত্ন</h2>
-<button id="big">🔍 বড় লেখা চালু / বন্ধ</button>
-<section><h3>পরিবারকে কল</h3><div id="fam"></div></section>
-<section><h3>প্রেশার ও সুগার খাতা</h3><p>শুধু লিখে রাখার জন্য। ফলাফল ডাক্তারকে দেখান।</p><input id="bp" placeholder="প্রেশার (যেমন 120/80)"><input id="su" placeholder="সুগার"><button id="save">সেভ</button><p id="log"></p></section>
-<section><h3>পিরিয়ডের সম্ভাব্য তারিখ</h3><input id="last" type="date"><input id="cyc" type="number" value="28" min="21" max="45"><p id="per"></p><small>এটি আনুমানিক হিসাব। গর্ভধারণ এড়ানো বা রোগ বোঝার জন্য ব্যবহার করবেন না। অনিয়ম হলে ডাক্তার দেখান।</small></section>
-<section><h3>গর্ভাবস্থার চেকআপ</h3><p>ডাক্তার যে তারিখ দিয়েছেন সেটি দিন।</p><input id="cd" type="date"><button id="add">রিমাইন্ডার যোগ করুন</button></section>
-<section><h3>রান্নার টাইমার</h3><input id="min" type="number" min="1" placeholder="কত মিনিট"><button id="go">শুরু</button><h3 id="left"></h3></section>
-<script>
-const $=i=>document.getElementById(i),get=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch(e){return d}},set=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){alert('সেভ হয়নি')}};
-const size=()=>document.documentElement.style.fontSize=document.body.style.fontSize=get('ekh_big',false)?'21px':'';size();$('big').onclick=()=>{set('ekh_big',!get('ekh_big',false));size()};
-const fam=get('ekh_fam_v1',{});for(const who of ['ছেলে','মেয়ে','স্বামী/স্ত্রী','ডাক্তার']){const i=document.createElement('input');i.type='tel';i.placeholder=who+'র নম্বর';i.value=fam[who]||'';const a=document.createElement('a');a.className='b';a.textContent='📞 '+who+' — কল';const up=()=>{fam[who]=i.value;a.href='tel:'+i.value.replace(/[^\d+]/g,'')};up();i.oninput=()=>{up();set('ekh_fam_v1',fam)};$('fam').append(i,a)}
-let h=get('ekh_health_v1',[]);const show=()=>$('log').innerText=h.slice(-10).reverse().join('\n');show();$('save').onclick=()=>{if(!$('bp').value&&!$('su').value)return;h.push(new Date().toLocaleString('bn-BD')+' · প্রেশার '+($('bp').value||'-')+' · সুগার '+($('su').value||'-'));set('ekh_health_v1',h);$('bp').value=$('su').value='';show()};
-$('last').oninput=$('cyc').oninput=()=>{const d=new Date($('last').value+'T12:00'),c=+$('cyc').value;if(isNaN(d)||c<21||c>45){$('per').textContent='';return}d.setDate(d.getDate()+c);$('per').textContent='পরের সম্ভাব্য তারিখ: '+d.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'})};
-$('add').onclick=()=>{if(!$('cd').value)return alert('তারিখ দিন');const a=get('ekh_tools_v1',[]);a.push({type:'once',name:'ডাক্তার চেকআপ',date:$('cd').value,time:'09:00'});set('ekh_tools_v1',a);alert('যোগ হয়েছে। "দরকারি সেবা" পেজে দেখুন।')};
-let t;$('go').onclick=()=>{const m=+$('min').value;if(!(m>0))return;clearInterval(t);const end=Date.now()+m*6e4,au=new AudioContext();t=setInterval(()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));$('left').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){clearInterval(t);const o=au.createOscillator();o.connect(au.destination);o.start();o.stop(au.currentTime+2);$('left').textContent='⏰ সময় শেষ!'}},500)};
-</script></body></html>
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>পরিবারের যত্ন — এখানেই সব</title>
+  <meta name="theme-color" content="#059669" />
+  <link rel="icon" href="./favicon-64x64.png" />
+  <style>
+    * { box-sizing: border-box; }
+    html { font-size: 13.5px; }
+    html.big { font-size: 19px; }
+    @media (min-width: 640px) { html:not(.big) { font-size: 15px; } }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Hind Siliguri', sans-serif; background: #fdf2f8; color: #0f172a; line-height: 1.55; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 14px 14px 48px; }
+    header { background: linear-gradient(135deg, #be185d, #059669); color: #fff; border-radius: 18px; padding: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    .btn { border: 0; border-radius: 12px; padding: 9px 14px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; }
+    .btn-white { background: #fff; color: #9d174d; }
+    .btn-pink { background: #be185d; color: #fff; }
+    .btn-green { background: #059669; color: #fff; }
+    .btn-soft { background: #e2e8f0; color: #0f172a; }
+    .card { background: #fff; border: 1px solid #fbcfe8; border-radius: 16px; padding: 16px; margin-top: 14px; }
+    .card h2 { margin: 0 0 10px; font-size: 1.12rem; color: #9d174d; }
+    .warn { background: #fff7ed; border: 1.5px solid #fdba74; color: #9a3412; border-radius: 14px; padding: 12px; margin-top: 14px; font-weight: 800; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    input { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1.5px solid #cbd5e1; font-size: .95rem; font-family: inherit; }
+    .item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .timer { font-size: 2.3rem; font-weight: 900; text-align: center; margin: 8px 0; color: #065f46; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>❤️ পরিবারের যত্ন</h1>
+        <div style="font-size:.88rem;opacity:.95;">প্রিয়জনকে কল, প্রেশার ও সুগার লগ, তারিখ হিসাব ও রান্নার টাইমার</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-white" id="bigBtn" type="button">বড় লেখা</button>
+        <a class="btn btn-white" href="./index.html">← হোম</a>
+      </div>
+    </header>
+
+    <div class="warn">
+      ⚠️ গুরুত্বপূর্ণ সতর্কতা: এই পেজটি শুধু ব্যক্তিগত হিসাব ও স্মরণে রাখার জন্য। এটি কোনো চিকিৎসার পরামর্শ দেয় না। যেকোনো স্বাস্থ্য সমস্যায় অবশ্যই রেজিস্টার্ড চিকিৎসকের পরামর্শ নিন।
+    </div>
+
+    <!-- 1. Family Contacts -->
+    <section class="card">
+      <h2>📞 পরিবারের জরুরি নম্বর (এক ক্লিকে কল)</h2>
+      <div class="row">
+        <input id="famName" type="text" placeholder="সম্পর্ক / নাম (যেমন: মা, বাবা)" />
+        <input id="famPhone" type="tel" placeholder="মোবাইল নম্বর" />
+        <button class="btn btn-green" id="addFamBtn" type="button">+ যোগ করুন</button>
+      </div>
+      <div id="famList"></div>
+    </section>
+
+    <!-- 2. Blood Pressure & Sugar Log -->
+    <section class="card">
+      <h2>🩺 প্রেশার ও সুগার লগ (ফোনে সংরক্ষিত)</h2>
+      <div class="row">
+        <input id="bpVal" type="text" placeholder="প্রেশার (যেমন: 120/80)" />
+        <input id="sugarVal" type="text" placeholder="সুগার (যেমন: 6.2)" />
+        <button class="btn btn-pink" id="addLogBtn" type="button">+ সেভ করুন</button>
+      </div>
+      <div id="logList"></div>
+    </section>
+
+    <!-- 3. Estimated Period Date Calculator -->
+    <section class="card">
+      <h2>📅 আনুমানিক পরবর্তী পিরিয়ডের তারিখ হিসাব</h2>
+      <div class="row">
+        <input id="periodStart" type="date" />
+        <input id="cycleLen" type="number" min="20" max="45" value="28" placeholder="চক্রের দিন (সাধারণত ২৮)" />
+        <button class="btn btn-pink" id="calcPeriodBtn" type="button">হিসাব করুন</button>
+      </div>
+      <div id="periodOut" style="font-weight:800;color:#9d174d;"></div>
+    </section>
+
+    <!-- 4. Pregnancy Checkup Reminders -->
+    <section class="card">
+      <h2>🤰 গর্ভাবস্থার চেকআপ রিমাইন্ডার</h2>
+      <div class="row">
+        <input id="chkTitle" type="text" placeholder="যেমন: ডাক্তার ভিজিট / আল্ট্রাসনোগ্রাম" />
+        <input id="chkDate" type="date" />
+        <button class="btn btn-green" id="addChkBtn" type="button">+ সেভ করুন</button>
+      </div>
+      <div id="chkList"></div>
+    </section>
+
+    <!-- 5. Cooking Timer -->
+    <section class="card">
+      <h2>⏱️ রান্নার টাইমার</h2>
+      <div class="row">
+        <input id="cookMin" type="number" min="1" max="180" value="10" placeholder="মিনিট" />
+        <button class="btn btn-green" id="startTimerBtn" type="button">শুরু করুন</button>
+        <button class="btn btn-soft" id="stopTimerBtn" type="button">থামান</button>
+      </div>
+      <div id="timerShow" class="timer">10:00</div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const FAM_KEY = 'ekhanei_care_family_v1';
+      const LOG_KEY = 'ekhanei_care_vitals_v1';
+      const CHK_KEY = 'ekhanei_care_checkups_v1';
+      const load = (k) => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch { return []; } };
+      const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+      const el = (t, c, txt) => { const n = document.createElement(t); if (c) n.className = c; if (txt !== undefined) n.textContent = txt; return n; };
+
+      // Large text toggle (19px)
+      const bigBtn = document.getElementById('bigBtn');
+      const setBig = (on) => {
+        document.documentElement.classList.toggle('big', on);
+        bigBtn.textContent = on ? 'স্বাভাবিক লেখা' : 'বড় লেখা';
+        try { localStorage.setItem('ekhanei_font_scale_v1', on ? 'large' : 'normal'); } catch {}
+      };
+      setBig(localStorage.getItem('ekhanei_font_scale_v1') === 'large');
+      bigBtn.onclick = () => setBig(!document.documentElement.classList.contains('big'));
+
+      const renderFam = () => {
+        const box = document.getElementById('famList'); box.textContent = '';
+        load(FAM_KEY).forEach((f, i) => {
+          const item = el('div', 'item');
+          item.appendChild(el('strong', '', `${f.name} — ${f.phone}`));
+          const acts = el('div'); acts.style.display = 'flex'; acts.style.gap = '6px';
+          const tel = String(f.phone).replace(/[^\d+]/g, '');
+          if (tel) { const a = el('a', 'btn btn-green', 'কল'); a.href = `tel:${tel}`; acts.appendChild(a); }
+          const del = el('button', 'btn btn-soft', 'মুছুন');
+          del.onclick = () => { const arr = load(FAM_KEY); arr.splice(i, 1); save(FAM_KEY, arr); renderFam(); };
+          acts.appendChild(del);
+          item.appendChild(acts);
+          box.appendChild(item);
+        });
+      };
+      document.getElementById('addFamBtn').onclick = () => {
+        const name = document.getElementById('famName').value.trim();
+        const phone = document.getElementById('famPhone').value.trim();
+        if (!name || !phone) return;
+        const arr = load(FAM_KEY); arr.unshift({ name, phone }); save(FAM_KEY, arr);
+        document.getElementById('famName').value = ''; document.getElementById('famPhone').value = '';
+        renderFam();
+      };
+      renderFam();
+
+      const renderLogs = () => {
+        const box = document.getElementById('logList'); box.textContent = '';
+        load(LOG_KEY).forEach((l, i) => {
+          const item = el('div', 'item');
+          item.appendChild(el('span', '', `${l.date} · প্রেশার: ${l.bp || '—'} · সুগার: ${l.sugar || '—'}`));
+          const del = el('button', 'btn btn-soft', 'মুছুন');
+          del.onclick = () => { const arr = load(LOG_KEY); arr.splice(i, 1); save(LOG_KEY, arr); renderLogs(); };
+          item.appendChild(del);
+          box.appendChild(item);
+        });
+      };
+      document.getElementById('addLogBtn').onclick = () => {
+        const bp = document.getElementById('bpVal').value.trim();
+        const sugar = document.getElementById('sugarVal').value.trim();
+        if (!bp && !sugar) return;
+        const arr = load(LOG_KEY);
+        arr.unshift({ bp, sugar, date: new Date().toLocaleDateString('bn-BD') });
+        save(LOG_KEY, arr);
+        document.getElementById('bpVal').value = ''; document.getElementById('sugarVal').value = '';
+        renderLogs();
+      };
+      renderLogs();
+
+      document.getElementById('calcPeriodBtn').onclick = () => {
+        const v = document.getElementById('periodStart').value;
+        const len = Math.max(20, Math.min(45, Number(document.getElementById('cycleLen').value) || 28));
+        if (!v) return;
+        const d = new Date(v);
+        d.setDate(d.getDate() + len);
+        document.getElementById('periodOut').textContent = `আনুমানিক পরবর্তী তারিখ: ${d.toLocaleDateString('bn-BD')} (চিকিৎসকের পরামর্শ নয়)`;
+      };
+
+      const renderChk = () => {
+        const box = document.getElementById('chkList'); box.textContent = '';
+        load(CHK_KEY).forEach((c, i) => {
+          const item = el('div', 'item');
+          item.appendChild(el('span', '', `📅 ${c.date || 'তারিখ নেই'} — ${c.title}`));
+          const del = el('button', 'btn btn-soft', 'মুছুন');
+          del.onclick = () => { const arr = load(CHK_KEY); arr.splice(i, 1); save(CHK_KEY, arr); renderChk(); };
+          item.appendChild(del);
+          box.appendChild(item);
+        });
+      };
+      document.getElementById('addChkBtn').onclick = () => {
+        const title = document.getElementById('chkTitle').value.trim();
+        if (!title) return;
+        const arr = load(CHK_KEY);
+        arr.unshift({ title, date: document.getElementById('chkDate').value });
+        save(CHK_KEY, arr);
+        document.getElementById('chkTitle').value = '';
+        renderChk();
+      };
+      renderChk();
+
+      let timerId = null;
+      let leftSec = 600;
+      const show = document.getElementById('timerShow');
+      const paint = () => {
+        show.textContent = `${String(Math.floor(leftSec / 60)).padStart(2, '0')}:${String(leftSec % 60).padStart(2, '0')}`;
+      };
+      document.getElementById('startTimerBtn').onclick = () => {
+        if (timerId) clearInterval(timerId);
+        leftSec = Math.max(1, Number(document.getElementById('cookMin').value) || 10) * 60;
+        paint();
+        timerId = setInterval(() => {
+          leftSec -= 1;
+          paint();
+          if (leftSec <= 0) {
+            clearInterval(timerId);
+            timerId = null;
+            show.textContent = '⏰ সময় শেষ!';
+            try { navigator.vibrate?.([300, 120, 300]); } catch {}
+          }
+        }, 1000);
+      };
+      document.getElementById('stopTimerBtn').onclick = () => {
+        if (timerId) clearInterval(timerId);
+        timerId = null;
+      };
+    })();
+  </script>
+</body>
+</html>
