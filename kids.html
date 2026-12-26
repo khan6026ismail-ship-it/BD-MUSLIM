@@ -1,21 +1,317 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:sans-serif;max-width:560px;margin:auto;padding:12px;line-height:1.6;background:#f2f7f3}section,details{background:#fff;border-radius:12px;padding:12px;margin:10px 0}summary,h3{font-weight:700;margin:0}input,button,select,a.b{font:inherit;box-sizing:border-box;width:100%;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #bbc}button,a.b{background:#0b5d2a;color:#fff;display:block;text-align:center;text-decoration:none}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}canvas{width:100%;border:2px dashed #0b5d2a;touch-action:none;background:#fff}</style>
-<title>নতুন পাঠশালা</title></head><body><a href="./tools.html">← ফিরে যান</a><h2>🎒 নতুন পাঠশালা</h2>
-<details open><summary>🔤 বর্ণ ও ABC</summary><p id="big" style="font-size:40px;text-align:center">ছুঁয়ে দেখো</p><div class="g" id="abc"></div></details>
-<details><summary>✖️ নামতা</summary><select id="tn"></select><p id="tt"></p></details>
-<details><summary>➕ অঙ্কের খেলা</summary><h3 id="q"></h3><input id="ans" type="number"><button id="chk">উত্তর দাও</button><p id="sc"></p></details>
-<details><summary>🌍 সাধারণ জ্ঞান</summary><div id="gk"></div></details>
-<details><summary>🧠 ছবি মেলাও</summary><div class="g" id="mem"></div><button id="re">নতুন খেলা</button></details>
-<details><summary>🎨 আঁকার খাতা</summary><input id="col" type="color" value="#d32f2f"><canvas id="cv" width="500" height="500"></canvas><button id="clr">মুছে ফেলো</button></details>
-<details><summary>📖 ছোট গল্প</summary><h3>সত্যবাদী রিমি</h3><p>রিমি খেলতে গিয়ে একটি ফুলদানি ভেঙে ফেলল। ভয় পেলেও সে মাকে সত্যি কথা বলল। মা খুশি হয়ে বললেন, “সত্যি বলতে সাহস লাগে।”</p><h3>ছোট চারাগাছ</h3><p>রাফি একটি চারা লাগিয়ে রোজ পানি দিত। অনেক দিন পর গাছটি বড় হয়ে ছায়া দিল। রাফি শিখল, যত্ন আর ধৈর্য ফল দেয়।</p></details>
-<script>
-const $=i=>document.getElementById(i),bn=n=>n.toLocaleString('bn-BD'),btn=(p,t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>f(b);p.append(b);return b};
-for(const c of 'অআইঈউঊঋএঐওঔকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহABCDEFGHIJKLMNOPQRSTUVWXYZ')btn($('abc'),c,()=>{$('big').textContent=c;try{const u=new SpeechSynthesisUtterance(c);u.lang=/[A-Z]/.test(c)?'en-US':'bn-BD';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}});
-for(let i=2;i<=20;i++)$('tn').add(new Option(bn(i)+' এর নামতা',i));
-($('tn').onchange=()=>{const n=+$('tn').value;$('tt').innerText=[...Array(10)].map((_,i)=>`${bn(n)} × ${bn(i+1)} = ${bn(n*(i+1))}`).join('\n')})();
-let x,y,s=0;const next=()=>{x=1+Math.random()*20|0;y=1+Math.random()*20|0;$('q').textContent=`${bn(x)} + ${bn(y)} = ?`;$('ans').value=''};next();
-$('chk').onclick=()=>{if(+$('ans').value===x+y){s++;$('sc').textContent='সাবাশ! স্কোর '+bn(s);next()}else $('sc').textContent='আবার চেষ্টা করো'};
-for(const [q,a] of [['বাংলাদেশের রাজধানী?','ঢাকা'],['ওমানের রাজধানী?','মাস্কাট'],['জাতীয় ফুল?','শাপলা'],['জাতীয় পাখি?','দোয়েল'],['জাতীয় পশু?','রয়েল বেঙ্গল টাইগার'],['জাতীয় ফল?','কাঁঠাল'],['জাতীয় মাছ?','ইলিশ'],['স্বাধীনতা দিবস?','২৬ মার্চ'],['বিজয় দিবস?','১৬ ডিসেম্বর'],['শহিদ দিবস?','২১ ফেব্রুয়ারি'],['সূর্য কোন দিকে ওঠে?','পূর্ব দিকে'],['এক সপ্তাহে কয় দিন?','৭ দিন']]){btn($('gk'),q,b=>b.textContent=q+' — '+a)}
-const deal=()=>{let open=[];$('mem').textContent='';[...'🐯🐘🦜🐟🍎🌺🚗⭐'].flatMap?0:0;const e=['🐯','🐘','🦜','🐟','🍎','🌺','🚗','⭐'];[...e,...e].sort(()=>Math.random()-.5).forEach(v=>btn($('mem'),'❓',b=>{if(open.length>1||b.textContent!=='❓')return;b.textContent=v;open.push([b,v]);if(open.length===2){if(open[0][1]===open[1][1])open=[];else setTimeout(()=>{open.forEach(o=>o[0].textContent='❓');open=[]},800)}}))};deal();$('re').onclick=deal;
-const cv=$('cv'),c=cv.getContext('2d');let d=false;const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*500/r.width,(e.clientY-r.top)*500/r.height]};
-cv.onpointerdown=e=>{d=true;c.beginPath();c.moveTo(...pt(e))};cv.onpointermove=e=>{if(!d)return;c.lineTo(...pt(e));c.strokeStyle=$('col').value;c.lineWidth=6;c.lineCap='round';c.stroke()};cv.onpointerup=cv.onpointercancel=()=>d=false;$('clr').onclick=()=>c.clearRect(0,0,500,500);
-</script></body></html>
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বাচ্চাদের পাঠশালা — এখানেই সব</title>
+  <meta name="theme-color" content="#059669" />
+  <link rel="icon" href="./favicon-64x64.png" />
+  <style>
+    :root { --bg: #f0fdf4; --card: #fff; --text: #0f172a; --muted: #475569; --accent: #059669; }
+    * { box-sizing: border-box; }
+    html { font-size: 13.5px; }
+    @media (min-width: 640px) { html { font-size: 15px; } }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Hind Siliguri', sans-serif; background: var(--bg); color: var(--text); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 14px 14px 48px; }
+    header { background: linear-gradient(135deg, #059669, #0284c7); color: #fff; border-radius: 18px; padding: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    .btn { border: 0; border-radius: 12px; padding: 9px 14px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; }
+    .btn-white { background: #fff; color: #065f46; }
+    .btn-green { background: #059669; color: #fff; }
+    .btn-soft { background: #e2e8f0; color: #0f172a; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .tab { border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; padding: 8px 13px; border-radius: 12px; font-weight: 800; cursor: pointer; }
+    .tab.active { background: #059669; color: #fff; border-color: #059669; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+    .tile { background: linear-gradient(135deg, #10b981, #0d9488); color: #fff; border: 0; border-radius: 16px; padding: 14px 8px; text-align: center; cursor: pointer; font-weight: 900; }
+    .tile .big { font-size: 2rem; line-height: 1.1; }
+    .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    .opt { background: #059669; color: #fff; border: 0; border-radius: 14px; padding: 16px; font-size: 1.25rem; font-weight: 900; cursor: pointer; }
+    .opt.bad { background: #dc2626; }
+    canvas { width: 100%; height: 280px; border: 2px solid #059669; border-radius: 14px; background: #fff; touch-action: none; display: block; }
+    .colors { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #cbd5e1; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>✨ বাচ্চাদের পাঠশালা</h1>
+        <div id="starBar" style="font-weight:800;margin-top:4px;">⭐ স্টার: ০</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-white" href="./tools.html">🧰 সেবা</a>
+        <a class="btn btn-white" href="./index.html">← হোম</a>
+      </div>
+    </header>
+
+    <div class="tabs" id="tabs"></div>
+    <main id="view"></main>
+  </div>
+
+  <script>
+    (function () {
+      const STAR_KEY = 'ekhanei_kids_stars_v1';
+      let stars = Number(localStorage.getItem(STAR_KEY) || 0);
+      const starBar = document.getElementById('starBar');
+      const bnNum = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+      const addStar = (n = 1) => {
+        stars += n;
+        try { localStorage.setItem(STAR_KEY, String(stars)); } catch {}
+        starBar.textContent = `⭐ স্টার: ${bnNum(stars)}`;
+      };
+      starBar.textContent = `⭐ স্টার: ${bnNum(stars)}`;
+
+      const speak = (text, lang) => {
+        try {
+          if ('speechSynthesis' in window) {
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = lang;
+            u.rate = 0.85;
+            speechSynthesis.speak(u);
+          }
+        } catch {}
+      };
+      const el = (t, c, txt) => { const n = document.createElement(t); if (c) n.className = c; if (txt !== undefined) n.textContent = txt; return n; };
+
+      const ABC = [
+        ['A','Apple','🍎'],['B','Ball','⚽'],['C','Cat','🐱'],['D','Duck','🦆'],['E','Elephant','🐘'],['F','Fish','🐟'],
+        ['G','Grapes','🍇'],['H','House','🏡'],['I','Ice cream','🍦'],['J','Juice','🧃'],['K','Kite','🪁'],['L','Lion','🦁'],
+        ['M','Mango','🥭'],['N','Nest','🪺'],['O','Orange','🍊'],['P','Parrot','🦜'],['Q','Quran','📖'],['R','Rose','🌹'],
+        ['S','Sun','☀️'],['T','Tiger','🐯'],['U','Umbrella','☂️'],['V','Van','🚐'],['W','Watermelon','🍉'],['X','Xylophone','🎼'],
+        ['Y','Yacht','⛵'],['Z','Zebra','🦓']
+      ];
+      const BN = [
+        ['অ','অজগর','🐍'],['আ','আম','🥭'],['ই','ইলিশ','🐟'],['ঈ','ঈগল','🦅'],['উ','উট','🐪'],['এ','একতারা','🎵'],
+        ['ক','কলা','🍌'],['খ','খরগোশ','🐰'],['গ','গোলাপ','🌹'],['চ','চাঁদ','🌙'],['জ','জাহাজ','🚢'],['ত','তারা','⭐'],
+        ['প','প্রজাপতি','🦋'],['ব','বই','📚']
+      ];
+      const GK = [
+        ['বাংলাদেশের জাতীয় ফল কোনটি?', ['আম', 'কাঁঠাল', 'কলা', 'লিচু'], 1],
+        ['বাংলাদেশের জাতীয় ফুল কোনটি?', ['গোলাপ', 'শাপলা', 'জবা', 'বেলি'], 1],
+        ['বাংলাদেশের জাতীয় পাখি কোনটি?', ['দোয়েল', 'টিয়া', 'কাক', 'শালিক'], 0],
+        ['এক সপ্তাহে কত দিন?', ['৫ দিন', '৬ দিন', '৭ দিন', '৮ দিন'], 2],
+        ['রামধনুতে কয়টি রঙ থাকে?', ['৫টি', '৬টি', '৭টি', '৯টি'], 2],
+      ];
+      const STORIES = [
+        ['🌟 সত্যবাদী বালক', 'এক ছোট্ট বালক রাস্তায় হারানো টাকার থলে পেয়ে মালিককে ফিরিয়ে দিল। মালিক খুশি হয়ে তার সততার প্রশংসা করলেন।', 'সবসময় সত্য বললে সবাই ভালোবাসে।'],
+        ['🕊️ পিপীলিকা ও ঘুঘু', 'ঘুঘু একটি পাতা ফেলে পিপীলিকাকে বাঁচাল। পরে শিকারির হাত থেকে পিপীলিকা ঘুঘুকে বাঁচিয়ে দিল।', 'অন্যকে সাহায্য করলে তুমিও সাহায্য পাবে।'],
+        ['🐢 খরগোশ ও কচ্ছপ', 'খরগোশ মাঝপথে ঘুমিয়ে পড়ায় ধীর কিন্তু ধৈর্যশীল কচ্ছপটি প্রতিযোগিতায় জিতে গেল।', 'ধৈর্য ধরে চেষ্টা করলে জয় নিশ্চিত।'],
+      ];
+      const MATCH = [['🍎','আপেল'],['🌙','চাঁদ'],['🐟','মাছ'],['🌹','গোলাপ'],['📚','বই']];
+
+      const view = document.getElementById('view');
+      const tabsEl = document.getElementById('tabs');
+      const sections = [
+        ['abc', '🔤 বর্ণ ও ABC'],
+        ['tables', '✖️ নামতা'],
+        ['math', '🧮 অঙ্কের খেলা'],
+        ['gk', '🧠 সাধারণ জ্ঞান'],
+        ['match', '🧩 ছবি মেলানো'],
+        ['draw', '🎨 আঁকার খাতা'],
+        ['stories', '📚 গল্প'],
+      ];
+      let active = 'abc';
+      let tableNum = 2;
+      let mathSeed = 1;
+      let gkIdx = 0;
+
+      const renderTabs = () => {
+        tabsEl.textContent = '';
+        sections.forEach(([id, lbl]) => {
+          const b = el('button', `tab${active === id ? ' active' : ''}`, lbl);
+          b.type = 'button';
+          b.onclick = () => { active = id; renderTabs(); renderView(); };
+          tabsEl.appendChild(b);
+        });
+      };
+
+      const renderView = () => {
+        view.textContent = '';
+        if (active === 'abc') {
+          const c1 = el('div', 'card');
+          c1.appendChild(el('h2', '', '📖 বাংলা বর্ণমালা (ছোঁও ও শোনো)'));
+          const g1 = el('div', 'grid');
+          BN.forEach(([ch, w, e]) => {
+            const b = el('button', 'tile');
+            b.append(el('div', 'big', ch), el('div', '', `${e} ${w}`));
+            b.onclick = () => { speak(`${ch} তে ${w}`, 'bn-BD'); addStar(1); };
+            g1.appendChild(b);
+          });
+          c1.appendChild(g1);
+          const c2 = el('div', 'card');
+          c2.appendChild(el('h2', '', '🔤 English ABC (Tap to hear)'));
+          const g2 = el('div', 'grid');
+          ABC.forEach(([ch, w, e]) => {
+            const b = el('button', 'tile');
+            b.style.background = 'linear-gradient(135deg,#2563eb,#4f46e5)';
+            b.append(el('div', 'big', ch), el('div', '', `${e} ${w}`));
+            b.onclick = () => { speak(`${ch} for ${w}`, 'en-US'); addStar(1); };
+            g2.appendChild(b);
+          });
+          c2.appendChild(g2);
+          view.append(c1, c2);
+        } else if (active === 'tables') {
+          const c = el('div', 'card');
+          c.appendChild(el('h2', '', `✖️ ${bnNum(tableNum)}-এর নামতা`));
+          const bar = el('div', 'tabs');
+          for (let n = 1; n <= 10; n++) {
+            const b = el('button', `tab${n === tableNum ? ' active' : ''}`, bnNum(n));
+            b.onclick = () => { tableNum = n; renderView(); };
+            bar.appendChild(b);
+          }
+          c.appendChild(bar);
+          const list = el('div');
+          list.style.display = 'grid';
+          list.style.gridTemplateColumns = 'repeat(auto-fit,minmax(160px,1fr))';
+          list.style.gap = '8px';
+          for (let m = 1; m <= 10; m++) {
+            const btn = el('button', 'btn btn-soft', `${bnNum(tableNum)} × ${bnNum(m)} = ${bnNum(tableNum * m)} 🔊`);
+            btn.style.justifyContent = 'center';
+            btn.style.fontSize = '1.1rem';
+            btn.onclick = () => { speak(`${tableNum} গুণ ${m} সমান ${tableNum * m}`, 'bn-BD'); addStar(1); };
+            list.appendChild(btn);
+          }
+          c.appendChild(list);
+          view.appendChild(c);
+        } else if (active === 'math') {
+          const c = el('div', 'card');
+          const a = ((mathSeed * 7 + 3) % 9) + 1;
+          const b = ((mathSeed * 5 + 2) % 9) + 1;
+          const isSub = mathSeed % 3 === 0;
+          const x = isSub ? Math.max(a, b) : a;
+          const y = isSub ? Math.min(a, b) : b;
+          const ans = isSub ? x - y : x + y;
+          const msg = el('div', '', '');
+          msg.style.fontWeight = '900';
+          msg.style.marginTop = '12px';
+          c.appendChild(el('h2', '', '🧮 অঙ্কের খেলা'));
+          const q = el('div', '', `${bnNum(x)} ${isSub ? '−' : '+'} ${bnNum(y)} = ?`);
+          q.style.fontSize = '2.4rem'; q.style.fontWeight = '900'; q.style.textAlign = 'center';
+          c.appendChild(q);
+          const opts = Array.from(new Set([ans, ans + 1, Math.max(0, ans - 1), ans + 2])).slice(0, 4).sort((p, r) => p - r);
+          const grid = el('div', 'opts');
+          opts.forEach((o) => {
+            const btn = el('button', 'opt', bnNum(o));
+            btn.onclick = () => {
+              if (o === ans) {
+                addStar(3);
+                msg.textContent = '🎉 মাশাল্লাহ! সঠিক উত্তর +৩ স্টার!';
+                setTimeout(() => { mathSeed += 1; renderView(); }, 700);
+              } else {
+                btn.classList.add('bad');
+                msg.textContent = 'আবার চেষ্টা করো!';
+              }
+            };
+            grid.appendChild(btn);
+          });
+          c.append(grid, msg);
+          view.appendChild(c);
+        } else if (active === 'gk') {
+          const c = el('div', 'card');
+          const item = GK[gkIdx % GK.length];
+          const msg = el('div', '', '');
+          msg.style.fontWeight = '900'; msg.style.marginTop = '10px';
+          c.appendChild(el('h2', '', `🧠 ${item[0]}`));
+          const grid = el('div', 'opts');
+          item[1].forEach((opt, i) => {
+            const b = el('button', 'opt', opt);
+            b.onclick = () => {
+              if (i === item[2]) { addStar(3); msg.textContent = '✅ দারুণ! সঠিক উত্তর +৩ স্টার'; }
+              else { b.classList.add('bad'); msg.textContent = `সঠিক উত্তর: ${item[1][item[2]]}`; }
+            };
+            grid.appendChild(b);
+          });
+          const nxt = el('button', 'btn btn-green', 'পরবর্তী প্রশ্ন →');
+          nxt.style.marginTop = '12px';
+          nxt.onclick = () => { gkIdx += 1; renderView(); };
+          c.append(grid, msg, nxt);
+          view.appendChild(c);
+        } else if (active === 'match') {
+          const c = el('div', 'card');
+          c.appendChild(el('h2', '', '🧩 ছবি ও শব্দ মেলানো'));
+          let sel = null;
+          const done = new Set();
+          const msg = el('div', '', 'বাম থেকে ছবি বেছে ডান থেকে নাম ছোঁও!');
+          msg.style.fontWeight = '800'; msg.style.marginBottom = '10px';
+          const wrap = el('div'); wrap.style.display = 'grid'; wrap.style.gridTemplateColumns = '1fr 1fr'; wrap.style.gap = '10px';
+          const left = el('div'); left.style.display = 'grid'; left.style.gap = '8px';
+          const right = el('div'); right.style.display = 'grid'; right.style.gap = '8px';
+          MATCH.forEach(([em, w]) => {
+            const b = el('button', 'btn btn-soft', em);
+            b.style.fontSize = '2rem'; b.style.justifyContent = 'center';
+            b.onclick = () => { if (!done.has(w)) { sel = { w, btn: b }; msg.textContent = `এবার ${em}-এর নাম বেছে নাও!`; } };
+            left.appendChild(b);
+          });
+          [...MATCH].reverse().forEach(([, w]) => {
+            const b = el('button', 'btn btn-green', w);
+            b.style.justifyContent = 'center'; b.style.fontSize = '1.1rem';
+            b.onclick = () => {
+              if (!sel) return;
+              if (sel.w === w) {
+                done.add(w);
+                sel.btn.textContent += ' ✓';
+                b.textContent = `${w} ✓`;
+                b.disabled = true;
+                sel = null;
+                addStar(2);
+                msg.textContent = done.size === MATCH.length ? '🎉 সবগুলো মিলেছে!' : 'দারুণ মিলেছে! +২ স্টার';
+              } else {
+                msg.textContent = 'মেলেনি, আবার চেষ্টা করো!';
+              }
+            };
+            right.appendChild(b);
+          });
+          wrap.append(left, right);
+          c.append(msg, wrap);
+          view.appendChild(c);
+        } else if (active === 'draw') {
+          const c = el('div', 'card');
+          c.appendChild(el('h2', '', '🎨 আঁকার খাতা'));
+          let color = '#059669';
+          let drawing = false;
+          const colors = el('div', 'colors');
+          ['#059669','#dc2626','#2563eb','#d97706','#7c3aed','#0f172a','#ffffff'].forEach((col) => {
+            const sw = el('button', 'swatch');
+            sw.style.background = col;
+            sw.onclick = () => { color = col; };
+            colors.appendChild(sw);
+          });
+          const canvas = document.createElement('canvas');
+          canvas.width = 700; canvas.height = 300;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+          const pos = (e) => {
+            const r = canvas.getBoundingClientRect();
+            return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) };
+          };
+          canvas.onpointerdown = (e) => { drawing = true; canvas.setPointerCapture(e.pointerId); const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineCap = 'round'; ctx.lineWidth = color === '#ffffff' ? 18 : 6; ctx.strokeStyle = color; };
+          canvas.onpointermove = (e) => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+          canvas.onpointerup = () => { drawing = false; };
+          const clr = el('button', 'btn btn-soft', 'সব মুছুন');
+          clr.onclick = () => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); };
+          colors.appendChild(clr);
+          c.append(colors, canvas);
+          view.appendChild(c);
+        } else if (active === 'stories') {
+          STORIES.forEach(([title, body, moral]) => {
+            const c = el('div', 'card');
+            c.append(el('h2', '', title), el('p', '', body), el('div', '', `💡 শিক্ষা: ${moral}`));
+            const sp = el('button', 'btn btn-green', '🔊 পড়ে শোনাও');
+            sp.style.marginTop = '8px';
+            sp.onclick = () => { speak(`${title}। ${body} শিক্ষা: ${moral}`, 'bn-BD'); addStar(2); };
+            c.appendChild(sp);
+            view.appendChild(c);
+          });
+        }
+      };
+
+      renderTabs();
+      renderView();
+    })();
+  </script>
+</body>
+</html>
