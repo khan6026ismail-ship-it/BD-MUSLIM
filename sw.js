@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ekhanei-sob-v72';
+const CACHE_NAME = 'ekhanei-sob-v73';
 
 const APP_SHELL_URLS = [
   './',

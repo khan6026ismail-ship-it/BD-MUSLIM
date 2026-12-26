@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>অ্যাকাউন্ট তৈরি ও লগইন — এখানেই সব</title>
   <meta name="theme-color" content="#059669" />
-  <link rel="icon" href="./favicon-64x64.png" />
+  <link rel="icon" href="./favicon-64x64.png?v=73" />
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, 'Hind Siliguri', sans-serif; background: #f1f5f4; color: #0f172a; line-height: 1.55; font-size: 14px; }
@@ -74,17 +74,6 @@
         <button class="btn btn-green" id="liBtn" type="submit">লগইন করুন</button>
       </form>
 
-      <!-- Optional OTP -->
-      <div style="border-top:1px solid #e2e8f0;margin-top:16px;padding-top:14px;">
-        <div style="font-weight:800;font-size:.9rem;margin-bottom:8px;">ঐচ্ছিক: মোবাইল OTP যাচাই</div>
-        <div id="recaptcha-box"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-soft btn-sm" id="otpSendBtn" type="button">OTP পাঠান</button>
-          <input id="otpCode" type="text" inputmode="numeric" maxlength="6" placeholder="৬ সংখ্যার OTP" style="flex:1;margin:0;display:none;" />
-          <button class="btn btn-dark btn-sm" id="otpVerifyBtn" type="button" style="display:none;">যাচাই</button>
-        </div>
-      </div>
-
       <div id="msgBox" class="msg"></div>
 
       <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
@@ -101,8 +90,6 @@
       createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
       updateProfile,
-      RecaptchaVerifier,
-      signInWithPhoneNumber,
     } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
     import {
       getFirestore,
@@ -196,44 +183,6 @@
         setTimeout(() => { window.location.href = './account.html'; }, 800);
       } catch (err) {
         showMsg('মোবাইল/জিমেইল বা পাসওয়ার্ড সঠিক নয়।', false);
-      }
-    };
-
-    let otpConfirm = null;
-    document.getElementById('otpSendBtn').onclick = async () => {
-      const phone = normPhone(document.getElementById('suPhone').value || document.getElementById('liId').value);
-      if (!isBdPhone(phone)) return showMsg('আগে সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।', false);
-      try {
-        if (!window._recaptcha) {
-          window._recaptcha = new RecaptchaVerifier(auth, 'recaptcha-box', { size: 'invisible' });
-        }
-        otpConfirm = await signInWithPhoneNumber(auth, `+88${phone}`, window._recaptcha);
-        document.getElementById('otpCode').style.display = 'block';
-        document.getElementById('otpVerifyBtn').style.display = 'inline-flex';
-        showMsg(`${phone} নম্বরে OTP পাঠানো হয়েছে ✓`);
-      } catch (err) {
-        showMsg(`OTP পাঠানো যায়নি (${err?.code || 'provider_off'})। নাম+পাসওয়ার্ড+মোবাইল ব্যবহার করুন।`, false);
-      }
-    };
-
-    document.getElementById('otpVerifyBtn').onclick = async () => {
-      if (!otpConfirm) return;
-      const code = document.getElementById('otpCode').value.trim();
-      const name = document.getElementById('suName').value.trim() || 'সদস্য';
-      const phone = normPhone(document.getElementById('suPhone').value || document.getElementById('liId').value);
-      try {
-        const cred = await otpConfirm.confirm(code);
-        await setDoc(doc(db, 'accounts', cred.user.uid), {
-          uid: cred.user.uid,
-          name: name.slice(0, 100),
-          phone,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        }, { merge: true });
-        saveLocalProfile(cred.user.uid, name, phone, '');
-        showMsg('OTP যাচাই সম্পন্ন হয়েছে ✓');
-      } catch {
-        showMsg('ভুল OTP কোড। আবার চেষ্টা করুন।', false);
       }
     };
   </script>
