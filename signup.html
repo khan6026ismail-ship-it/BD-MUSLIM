@@ -1,0 +1,22 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:sans-serif;max-width:560px;margin:auto;padding:16px;line-height:1.6}input,textarea,button{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #bbc}button{background:#0b5d2a;color:#fff}</style>
+<title>অ্যাকাউন্ট</title></head><body><a href="./">← হোম</a><h2>নতুন অ্যাকাউন্ট খুলুন</h2>
+<form id="f"><input id="name" required maxlength="80" placeholder="১. আপনার নাম"><input id="pw" type="password" required minlength="6" placeholder="২. পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)"><input id="mob" type="tel" required placeholder="৩. মোবাইল (বাংলাদেশ 01… বা ওমান ৮ সংখ্যা)"><input id="gm" type="email" placeholder="৪. জিমেইল (ইচ্ছা হলে)"><button id="send">OTP পাঠান</button></form>
+<div id="ob" hidden><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="৬ সংখ্যার OTP"><button id="ok">যাচাই করে অ্যাকাউন্ট খুলুন</button></div>
+<div id="rc"></div><p id="s"></p><h3>আগের অ্যাকাউন্টে লগইন</h3><input id="lm" type="tel" placeholder="মোবাইল"><input id="lp" type="password" placeholder="পাসওয়ার্ড"><button id="lg">লগইন</button><p>পাসওয়ার্ড ভুলে গেলে একই নম্বর দিয়ে উপরের ফর্মে নতুন পাসওয়ার্ড দিন।</p>
+<script type="module">
+import {intl,mail} from './phone.js';
+const $=i=>document.getElementById(i),say=t=>$('s').textContent=t;
+try{const {auth,db,A,F}=await import('./fb.js');auth.languageCode='bn';
+let res,rc;
+$('f').onsubmit=async e=>{e.preventDefault();const p=intl($('mob').value);if(!p)return say('নম্বরটি ঠিক নয়');$('send').disabled=true;say('OTP পাঠানো হচ্ছে...');
+ try{rc??=new A.RecaptchaVerifier(auth,'rc',{size:'invisible'});res=await A.signInWithPhoneNumber(auth,p,rc);$('ob').hidden=false;say('SMS-এ আসা কোড দিন')}
+ catch(x){say('OTP পাঠানো যায়নি: '+x.code);rc?.clear();rc=null;$('rc').textContent=''}
+ setTimeout(()=>$('send').disabled=false,60000)};
+$('ok').onclick=async()=>{try{const {user}=await res.confirm($('otp').value.trim());const has=user.providerData.some(x=>x.providerId==='password');
+ if(has)await A.updatePassword(user,$('pw').value);else await A.linkWithCredential(user,A.EmailAuthProvider.credential(mail(user.phoneNumber),$('pw').value));
+ await A.updateProfile(user,{displayName:$('name').value});
+ await F.setDoc(F.doc(db,'accounts',user.uid),{name:$('name').value,phone:user.phoneNumber,gmail:$('gm').value,updatedAt:F.serverTimestamp()});
+ $('ob').hidden=true;say('অ্যাকাউন্ট তৈরি হয়েছে ✅')}catch(x){say('হয়নি: '+x.code)}};
+$('lg').onclick=()=>{const p=intl($('lm').value);if(!p)return say('নম্বরটি ঠিক নয়');A.signInWithEmailAndPassword(auth,mail(p),$('lp').value).then(()=>say('লগইন হয়েছে ✅')).catch(()=>say('নম্বর বা পাসওয়ার্ড ভুল'))};
+}catch(e){say('ইন্টারনেট সংযোগ পাওয়া যায়নি।')}
+</script></body></html>
